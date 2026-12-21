@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "toss_to_feed",
+  "version": "${version}",
+  "name": "Toss to Feed",
+  "description": "Animals walk over to food dropped on the ground within 10 blocks, eat one item and go into love mode.",
+  "authors": ["TechMonkey"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.techmonkey.tosstofeed.TossToFeed"]
+  },
+  "mixins": ["toss_to_feed.mixins.json"],
+  "depends": {
+    "minecraft": "~26.4",
+    "fabricloader": ">=0.19.5",
+    "fabric-api": ">=0.169.3",
+    "java": ">=25"
+  }
+}

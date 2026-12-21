@@ -1,0 +1,7 @@
+build/
+modules/*/build/
+modules/*/run/
+modules/*/.gradle/
+modules/*/libs/
+modules/*/bin/
+modules/*/out/

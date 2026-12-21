@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "deco_loop_fix",
+  "version": "${version}",
+  "name": "Deco Loop Fix",
+  "description": "Stops a Decocraft crash (StackOverflowError) when a sink or other resting decoration sits on a Decocraft filler block that leads back to itself.",
+  "authors": ["TechMonkey"],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["deco_loop_fix.mixins.json"],
+  "depends": {
+    "minecraft": "~26.4",
+    "fabricloader": ">=0.19.5",
+    "java": ">=25",
+    "decocraft": "*"
+  }
+}

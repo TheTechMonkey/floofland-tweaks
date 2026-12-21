@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "com.techmonkey.flooflandgui.sortmixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["SortButtonMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "back_slot",
+  "version": "1.0.0+26.4",
+  "name": "Back Slot",
+  "description": "Lets bundles go in the Trinkets back slot alongside Packed Up backpacks. Nothing else fits there.",
+  "authors": ["TechMonkey"],
+  "license": "MIT",
+  "environment": "*",
+  "depends": {
+    "minecraft": "~26.4",
+    "trinkets": "*"
+  },
+  "recommends": {
+    "packedup": "*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.techmonkey.smartstacks.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ItemCountTextMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

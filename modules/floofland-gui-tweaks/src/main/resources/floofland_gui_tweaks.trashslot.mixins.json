@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "com.techmonkey.flooflandgui.trashslotmixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["TrashSlotComponentMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
