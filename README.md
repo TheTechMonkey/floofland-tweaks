@@ -18,7 +18,6 @@ Install it on the server and every client. Needs Fabric API.
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
 | Lava Flow | Set how fast lava flows and how far it reaches, separately for the Overworld and the Nether. |
-| No Floating Islands | Moog's Voyager Structures' floating islands (small and large) never generate; its other structures are untouched. Needs Lithostitched. New chunks only. |
 | Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain. Both can be turned off. |
 | GUI tweaks | White titles for Default Dark Mode, TrashSlot alignment, Sort It Out sort buttons hidden. |
 
@@ -48,6 +47,11 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.4.0
+
+Removes No Floating Islands: Moog's Voyager Structures left the pack, so the two Lithostitched modifiers that
+pointed at its islands are gone.
 
 ## 2.3.0
 
