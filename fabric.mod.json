@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "floofland_tweaks",
-  "version": "1.0.0+26.4",
+  "version": "1.1.0+26.4",
   "name": "Floofland Tweaks",
-  "description": "TechMonkey's small Floofland tweaks in one jar: Toss to Feed, Free Enchants, Distracting Trims, Elytra Drag, Smart Stacks, Wider Hoppers, Flat Bedrock, Grindstone Disenchantment, No Soliciting, Rail Placement Fix, Deco Loop Fix, Back Slot and Floofland GUI Tweaks. Each keeps its own config file, block names and network ids.",
+  "description": "TechMonkey's small Floofland tweaks in one jar: Toss to Feed, Free Enchants, Distracting Trims, Elytra Drag, Smart Stacks, Wider Hoppers, Flat Bedrock, Grindstone Disenchantment, No Soliciting, Rail Placement Fix, Deco Loop Fix, Back Slot and Floofland GUI Tweaks. Each keeps its own config file, block names and network ids. Settings are in Mod Menu and come from the server: only operators can change them there.",
   "authors": ["TechMonkey"],
   "contact": { "sources": "https://github.com/TheTechMonkey/floofland-tweaks" },
   "license": "GPL-3.0-or-later",
   "environment": "*",
   "provides": [
     "toss_to_feed", "free_enchants", "distracting_trims", "elytra_drag", "smart_stacks", "wider_hoppers", "flat_bedrock",
-    "grindstone_disenchantment", "no_soliciting", "rail_placement_fix", "deco_loop_fix", "back_slot", "floofland_gui_tweaks"
+    "grindstone_disenchantment", "no_soliciting", "rail_placement_fix", "deco_loop_fix", "back_slot", "floofland_gui_tweaks", "floofland_settings"
   ],
   "entrypoints": {
     "main": [
@@ -19,15 +19,17 @@
       "com.techmonkey.smartstacks.SmartStacks",
       "com.techmonkey.grindstonedisenchantment.GrindstoneDisenchantment",
       "com.techmonkey.no_soliciting.NoSoliciting",
-      "com.techmonkey.railplacementfix.RailPlacementFix"
+      "com.techmonkey.railplacementfix.RailPlacementFix",
+      "com.techmonkey.flooflandsettings.FlooflandSettings"
     ],
     "client": [
       "com.techmonkey.smartstacks.client.SmartStacksClient",
       "com.techmonkey.grindstonedisenchantment.GrindstoneDisenchantmentClient",
       "com.techmonkey.no_soliciting.client.NoSolicitingClient",
-      "com.techmonkey.flooflandgui.FlooflandGuiTweaks"
+      "com.techmonkey.flooflandgui.FlooflandGuiTweaks",
+      "com.techmonkey.flooflandsettings.FlooflandSettingsClient"
     ],
-    "modmenu": ["com.techmonkey.flooflandgui.modmenu.GuiTweaksModMenu"]
+    "modmenu": ["com.techmonkey.flooflandsettings.modmenu.SettingsModMenu"]
   },
   "mixins": [
     "toss_to_feed.mixins.json",

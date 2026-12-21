@@ -7,7 +7,7 @@
   so it lines up on screens that share a type but change size (every Packed Up backpack tier).
   Once, it also clears TrashSlot's remembered settings for modded containers so they pick up the new defaults.
 - **Sort It Out:** its sort buttons are hidden by default (Sort It Out has no setting for that). Turn them back on
-  with Mod Menu > Floofland GUI Tweaks > Configure, or `showSortButtons=true` in
+  with Mod Menu > Floofland Tweaks > Configure, or `showSortButtons=true` in
   `config/floofland_gui_tweaks.properties`. Sort with the sort key (bind it in Controls) or by double-clicking an empty slot.
 
 The matching resource-pack part (TrashSlot on by default for modded containers) is in Floofland-Dark-Mod-GUIs.

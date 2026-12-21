@@ -16,7 +16,7 @@ $modules = [ordered]@{
     'elytra-drag' = 'elytra-drag-*.jar'; 'smart-stacks' = 'smart-stacks-*.jar'; 'wider-hoppers' = 'wider-hoppers-*.jar'
     'flat-bedrock' = 'flat-bedrock-*.jar'; 'grindstone-disenchantment' = 'grindstone-disenchantment-*.jar'; 'no-soliciting' = 'no-soliciting-*.jar'
     'rail-placement-fix' = 'rail-placement-fix-*.jar'; 'deco-loop-fix' = 'deco-loop-fix-*.jar'; 'back-slot' = 'back-slot-*.jar'
-    'floofland-gui-tweaks' = 'floofland-gui-tweaks-*.jar'
+    'floofland-gui-tweaks' = 'floofland-gui-tweaks-*.jar'; 'floofland-settings' = 'floofland-settings-*.jar'
 }
 $meta = Get-Content (Join-Path $PSScriptRoot 'fabric.mod.json') -Raw
 $version = ($meta | ConvertFrom-Json).version

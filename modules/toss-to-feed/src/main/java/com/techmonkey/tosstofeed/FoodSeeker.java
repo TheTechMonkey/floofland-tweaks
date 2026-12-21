@@ -18,7 +18,8 @@ import net.minecraft.world.level.pathfinder.Path;
  * walk to it, eat one item and go into love mode. Runs on the server only.
  */
 public final class FoodSeeker {
-    private static final double SEARCH_RANGE = 10.0;
+    /** How far (blocks, sideways) an animal looks for dropped food. Floofland Tweaks' synced settings can change it. */
+    private static volatile double searchRange = 10.0;
     private static final double SEARCH_HEIGHT = 4.0;
     /** Each animal looks for food once a second, spread across ticks by entity id. */
     private static final int SEARCH_INTERVAL = 20;
@@ -35,6 +36,14 @@ public final class FoodSeeker {
     private static final Map<Animal, Map<ItemEntity, Integer>> IGNORED = new WeakHashMap<>();
 
     private FoodSeeker() {
+    }
+
+    public static double searchRange() {
+        return searchRange;
+    }
+
+    public static void setSearchRange(double range) {
+        searchRange = Math.max(1.0, Math.min(32.0, range));
     }
 
     public static void tick(Animal animal, ServerLevel level) {
@@ -75,7 +84,7 @@ public final class FoodSeeker {
             ignored.values().removeIf(until -> until < animal.tickCount);
         }
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class,
-                animal.getBoundingBox().inflate(SEARCH_RANGE, SEARCH_HEIGHT, SEARCH_RANGE),
+                animal.getBoundingBox().inflate(searchRange, SEARCH_HEIGHT, searchRange),
                 item -> isEdible(animal, item) && (ignored == null || !ignored.containsKey(item)));
         if (items.isEmpty()) {
             return;

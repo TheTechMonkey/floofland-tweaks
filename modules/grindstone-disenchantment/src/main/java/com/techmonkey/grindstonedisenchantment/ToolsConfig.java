@@ -15,7 +15,7 @@ public final class ToolsConfig {
     private static final Path PATH = FabricLoader.getInstance().getConfigDir()
         .resolve("grindstone-disenchantment.json");
 
-    private static boolean allowCurses = false;
+    private static volatile boolean allowCurses = false;
 
     private ToolsConfig() {
     }
@@ -36,6 +36,11 @@ public final class ToolsConfig {
         } catch (Exception exception) {
             GrindstoneDisenchantment.LOGGER.warn("Could not read {}; using defaults", PATH, exception);
         }
+    }
+
+    /** Changes the setting in memory, for example from Floofland Tweaks' synced settings. */
+    public static void setAllowCurses(boolean allow) {
+        allowCurses = allow;
     }
 
     public static boolean allowCurses() {

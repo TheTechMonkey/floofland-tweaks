@@ -5,3 +5,4 @@ modules/*/.gradle/
 modules/*/libs/
 modules/*/bin/
 modules/*/out/
+modules/*/build-log.txt

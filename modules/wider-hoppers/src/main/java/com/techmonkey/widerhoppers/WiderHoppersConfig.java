@@ -21,7 +21,7 @@ public final class WiderHoppersConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger("Wider Hoppers");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final int MAX_RADIUS = 8;
-    private static AABB cachedPickupArea;
+    private static volatile AABB cachedPickupArea;
 
     /** Fields are read and written by Gson. */
     private static final class Settings {
@@ -30,6 +30,17 @@ public final class WiderHoppersConfig {
     }
 
     private WiderHoppersConfig() {
+    }
+
+    /**
+     * Sets the pickup area from new values, for example from Floofland Tweaks' synced settings.
+     * The config file is written by the caller; this only changes the area hoppers use from now on.
+     */
+    public static void apply(int radius, boolean reachBelow) {
+        Settings settings = new Settings();
+        settings.radius = radius;
+        settings.reachBelow = reachBelow;
+        cachedPickupArea = buildPickupArea(settings);
     }
 
     public static AABB pickupArea() {

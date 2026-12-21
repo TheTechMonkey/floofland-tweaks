@@ -3,7 +3,7 @@
   "id": "toss_to_feed",
   "version": "${version}",
   "name": "Toss to Feed",
-  "description": "Animals walk over to food dropped on the ground within 10 blocks, eat one item and go into love mode.",
+  "description": "Animals walk over to food dropped on the ground within 10 blocks (configurable), eat one item and go into love mode.",
   "authors": ["TechMonkey"],
   "license": "MIT",
   "environment": "*",
