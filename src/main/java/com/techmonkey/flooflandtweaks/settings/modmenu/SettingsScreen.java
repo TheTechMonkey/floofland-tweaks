@@ -77,12 +77,12 @@ public class SettingsScreen extends Screen {
         int total = COLUMN_WIDTH * 2 + GAP;
         int left = (width - total) / 2;
         int right = left + COLUMN_WIDTH + GAP;
-        // The right column is the tallest: 2 headers and 8 rows. Rows close up a little on small windows.
-        row = height >= 300 ? 24 : 22;
-        int contentHeight = 2 * HEADER + 8 * row + 8 + 20;
+        // Left column: 5 headers and 7 rows; right column: 2 headers and 8 rows. Rows close up a little on small windows.
+        row = height >= 320 ? 24 : 21;
+        int contentHeight = Math.max(5 * HEADER + 7 * row, 2 * HEADER + 8 * row) + 8 + 20;
         topY = Math.max(36, (height - contentHeight) / 2 + 10);
 
-        // Left column: Wider Hoppers, Toss to Feed, Grindstone, then this computer's own setting.
+        // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, then this computer's own setting.
         int y = topY;
         y = header("Wider Hoppers", left, y);
         shared(new ValueSlider(left, y, COLUMN_WIDTH, "Pickup radius", SettingsValues.RADIUS_MIN, SettingsValues.RADIUS_MAX, 1,
@@ -100,6 +100,13 @@ public class SettingsScreen extends Screen {
         y = header("Grindstone Disenchantment", left, y);
         shared(onOff(left, y, "Pull off curses", working.grindstoneAllowCurses, v -> working.grindstoneAllowCurses = v),
                 "Let curses be moved onto books at a grindstone.");
+        y += row;
+        y = header("Mobs", left, y);
+        shared(onOff(left, y, "Monsters burn in sun", working.mobsSunBurn, v -> working.mobsSunBurn = v),
+                "Spiders, creepers, endermen, witches and other monsters burn in daylight like zombies. Shade, water, rain and helmets protect them. Illagers don't burn.");
+        y += row;
+        shared(onOff(left, y, "Wet spiders slip", working.mobsWetSpidersCantClimb, v -> working.mobsWetSpidersCantClimb = v),
+                "Spiders and cave spiders can't climb walls while in water or rain.");
         y += row;
         y = header("This computer", left, y);
         CycleButton<Boolean> sort = CycleButton.booleanBuilder(Component.literal("Shown"), Component.literal("Hidden"), sortButtons)

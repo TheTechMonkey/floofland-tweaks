@@ -18,6 +18,8 @@ Install it on the server and every client. Needs Fabric API.
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
 | Lava Flow | Set how fast lava flows and how far it reaches, separately for the Overworld and the Nether. |
+| No Floating Islands | Moog's Voyager Structures' floating islands (small and large) never generate; its other structures are untouched. Needs Lithostitched. New chunks only. |
+| Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain. Both can be turned off. |
 | GUI tweaks | White titles for Default Dark Mode, TrashSlot alignment, Sort It Out sort buttons hidden. |
 
 ## Settings
@@ -31,6 +33,7 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 | `grindstone` | `allowCurses` | false |
 | `elytra_drag` | `dragPerTick`, `minimumSpeed`, `maxFallDistance`, `cancelRockets` | 0.08, 0.15, 3, true |
 | `lava` | `overworldTicksPerBlock`, `overworldReach`, `netherTicksPerBlock`, `netherReach` (ticks 5 to 60, reach 1, 2, 3 or 7 blocks) | 30, 3, 30, 3 (vanilla Nether is 10, 7) |
+| `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb` | true, true |
 | `client` | `showSortButtons` (this computer only) | false |
 
 The server's file decides: it is sent to everyone who joins, so all players use the same values. On a server only
@@ -45,6 +48,16 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.3.0
+
+Adds Mob Tweaks: monsters burn in daylight (same rules as zombies: shade, water, rain and helmets protect; illagers and
+ravagers are left out, witches burn) and wet spiders can't climb. Both are synced settings under Mobs.
+
+## 2.2.0
+
+Adds No Floating Islands: two Lithostitched modifiers in `data/floofland_tweaks/lithostitched/worldgen_modifier` give
+`mvs:floating_islands` and `mvs:large_floating_island` a spawn condition that is never true.
 
 ## 2.1.0
 

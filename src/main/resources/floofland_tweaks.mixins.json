@@ -19,9 +19,11 @@
     "ItemStackCodecMixin",
     "ItemStackTemplateCodecMixin",
     "LivingEntityMixin",
+    "MobSunBurnMixin",
     "MaxStackSizeComponentMixin",
     "PiglinAiMixin",
     "PlayerMixin",
+    "SpiderClimbMixin",
     "WanderingTraderSpawnerMixin"
   ],
   "injectors": {

@@ -7,6 +7,7 @@ import com.techmonkey.flooflandtweaks.FlooflandConfig;
 import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
 import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
+import com.techmonkey.flooflandtweaks.mobtweaks.MobTweaks;
 import com.techmonkey.flooflandtweaks.tosstofeed.FoodSeeker;
 import com.techmonkey.flooflandtweaks.widerhoppers.WiderHoppersConfig;
 import java.util.Objects;
@@ -41,6 +42,9 @@ public final class SettingsValues {
     public int lavaOverworldReach = 3;
     public int lavaNetherDelay = 30;
     public int lavaNetherReach = 3;
+    // Mob tweaks
+    public boolean mobsSunBurn = true;
+    public boolean mobsWetSpidersCantClimb = true;
 
     public SettingsValues copy() {
         return fromJson(toJson());
@@ -86,6 +90,8 @@ public final class SettingsValues {
         json.addProperty("lava.overworldReach", lavaOverworldReach);
         json.addProperty("lava.netherTicksPerBlock", lavaNetherDelay);
         json.addProperty("lava.netherReach", lavaNetherReach);
+        json.addProperty("mobs.sunBurnsMonsters", mobsSunBurn);
+        json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
         return json;
     }
 
@@ -104,6 +110,8 @@ public final class SettingsValues {
         v.lavaOverworldReach = FlooflandConfig.intOr(json, "lava.overworldReach", v.lavaOverworldReach);
         v.lavaNetherDelay = FlooflandConfig.intOr(json, "lava.netherTicksPerBlock", v.lavaNetherDelay);
         v.lavaNetherReach = FlooflandConfig.intOr(json, "lava.netherReach", v.lavaNetherReach);
+        v.mobsSunBurn = FlooflandConfig.boolOr(json, "mobs.sunBurnsMonsters", v.mobsSunBurn);
+        v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         return v.clamp();
     }
 
@@ -135,6 +143,9 @@ public final class SettingsValues {
         v.lavaOverworldReach = FlooflandConfig.intOr(lava, "overworldReach", v.lavaOverworldReach);
         v.lavaNetherDelay = FlooflandConfig.intOr(lava, "netherTicksPerBlock", v.lavaNetherDelay);
         v.lavaNetherReach = FlooflandConfig.intOr(lava, "netherReach", v.lavaNetherReach);
+        JsonObject mobs = FlooflandConfig.section(root, "mobs");
+        v.mobsSunBurn = FlooflandConfig.boolOr(mobs, "sunBurnsMonsters", v.mobsSunBurn);
+        v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(mobs, "wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         return v.clamp();
     }
 
@@ -163,6 +174,10 @@ public final class SettingsValues {
         lava.addProperty("netherTicksPerBlock", lavaNetherDelay);
         lava.addProperty("netherReach", lavaNetherReach);
         sections.add("lava", lava);
+        JsonObject mobs = new JsonObject();
+        mobs.addProperty("sunBurnsMonsters", mobsSunBurn);
+        mobs.addProperty("wetSpidersCantClimb", mobsWetSpidersCantClimb);
+        sections.add("mobs", mobs);
         FlooflandConfig.writeSections(sections);
     }
 
@@ -178,6 +193,7 @@ public final class SettingsValues {
         elytra.cancelRockets = elytraCancelRockets;
         ElytraDrag.config = elytra;
         LavaFlow.apply(lavaOverworldDelay, lavaOverworldReach, lavaNetherDelay, lavaNetherReach);
+        MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
     }
 
     @Override
