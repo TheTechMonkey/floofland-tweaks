@@ -15,6 +15,7 @@
     "GiveCommandMixin",
     "GrindstoneMenuMixin",
     "HopperBlockEntityMixin",
+    "LavaFluidMixin",
     "ItemStackCodecMixin",
     "ItemStackTemplateCodecMixin",
     "LivingEntityMixin",

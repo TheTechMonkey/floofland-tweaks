@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import com.techmonkey.flooflandtweaks.FlooflandConfig;
 import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
+import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
 import com.techmonkey.flooflandtweaks.tosstofeed.FoodSeeker;
 import com.techmonkey.flooflandtweaks.widerhoppers.WiderHoppersConfig;
 import java.util.Objects;
@@ -21,6 +22,7 @@ public final class SettingsValues {
     public static final double DRAG_MIN = 0.01, DRAG_MAX = 0.30, DRAG_STEP = 0.01;
     public static final double SPEED_MIN = 0.0, SPEED_MAX = 1.0, SPEED_STEP = 0.05;
     public static final double FALL_MIN = 0.0, FALL_MAX = 20.0, FALL_STEP = 0.5;
+    public static final int LAVA_DELAY_MIN = 5, LAVA_DELAY_MAX = 60, LAVA_DELAY_STEP = 5;
 
     // Wider Hoppers
     public int hopperRadius = 2;
@@ -34,6 +36,11 @@ public final class SettingsValues {
     public double elytraMinimumSpeed = 0.15;
     public double elytraMaxFallDistance = 3.0;
     public boolean elytraCancelRockets = true;
+    // Lava Flow (ticks per block and blocks of reach). Nether defaults match the Overworld on purpose.
+    public int lavaOverworldDelay = 30;
+    public int lavaOverworldReach = 3;
+    public int lavaNetherDelay = 30;
+    public int lavaNetherReach = 3;
 
     public SettingsValues copy() {
         return fromJson(toJson());
@@ -46,6 +53,10 @@ public final class SettingsValues {
         elytraDrag = snap(elytraDrag, DRAG_MIN, DRAG_MAX, DRAG_STEP, 0.08);
         elytraMinimumSpeed = snap(elytraMinimumSpeed, SPEED_MIN, SPEED_MAX, SPEED_STEP, 0.15);
         elytraMaxFallDistance = snap(elytraMaxFallDistance, FALL_MIN, FALL_MAX, FALL_STEP, 3.0);
+        lavaOverworldDelay = (int) snap(lavaOverworldDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
+        lavaNetherDelay = (int) snap(lavaNetherDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
+        lavaOverworldReach = LavaFlow.snapReach(lavaOverworldReach);
+        lavaNetherReach = LavaFlow.snapReach(lavaNetherReach);
         return this;
     }
 
@@ -71,6 +82,10 @@ public final class SettingsValues {
         json.addProperty("elytra_drag.minimumSpeed", elytraMinimumSpeed);
         json.addProperty("elytra_drag.maxFallDistance", elytraMaxFallDistance);
         json.addProperty("elytra_drag.cancelRockets", elytraCancelRockets);
+        json.addProperty("lava.overworldTicksPerBlock", lavaOverworldDelay);
+        json.addProperty("lava.overworldReach", lavaOverworldReach);
+        json.addProperty("lava.netherTicksPerBlock", lavaNetherDelay);
+        json.addProperty("lava.netherReach", lavaNetherReach);
         return json;
     }
 
@@ -85,6 +100,10 @@ public final class SettingsValues {
         v.elytraMinimumSpeed = FlooflandConfig.doubleOr(json, "elytra_drag.minimumSpeed", v.elytraMinimumSpeed);
         v.elytraMaxFallDistance = FlooflandConfig.doubleOr(json, "elytra_drag.maxFallDistance", v.elytraMaxFallDistance);
         v.elytraCancelRockets = FlooflandConfig.boolOr(json, "elytra_drag.cancelRockets", v.elytraCancelRockets);
+        v.lavaOverworldDelay = FlooflandConfig.intOr(json, "lava.overworldTicksPerBlock", v.lavaOverworldDelay);
+        v.lavaOverworldReach = FlooflandConfig.intOr(json, "lava.overworldReach", v.lavaOverworldReach);
+        v.lavaNetherDelay = FlooflandConfig.intOr(json, "lava.netherTicksPerBlock", v.lavaNetherDelay);
+        v.lavaNetherReach = FlooflandConfig.intOr(json, "lava.netherReach", v.lavaNetherReach);
         return v.clamp();
     }
 
@@ -111,6 +130,11 @@ public final class SettingsValues {
         v.elytraMinimumSpeed = FlooflandConfig.doubleOr(elytra, "minimumSpeed", v.elytraMinimumSpeed);
         v.elytraMaxFallDistance = FlooflandConfig.doubleOr(elytra, "maxFallDistance", v.elytraMaxFallDistance);
         v.elytraCancelRockets = FlooflandConfig.boolOr(elytra, "cancelRockets", v.elytraCancelRockets);
+        JsonObject lava = FlooflandConfig.section(root, "lava");
+        v.lavaOverworldDelay = FlooflandConfig.intOr(lava, "overworldTicksPerBlock", v.lavaOverworldDelay);
+        v.lavaOverworldReach = FlooflandConfig.intOr(lava, "overworldReach", v.lavaOverworldReach);
+        v.lavaNetherDelay = FlooflandConfig.intOr(lava, "netherTicksPerBlock", v.lavaNetherDelay);
+        v.lavaNetherReach = FlooflandConfig.intOr(lava, "netherReach", v.lavaNetherReach);
         return v.clamp();
     }
 
@@ -133,6 +157,12 @@ public final class SettingsValues {
         elytra.addProperty("maxFallDistance", elytraMaxFallDistance);
         elytra.addProperty("cancelRockets", elytraCancelRockets);
         sections.add("elytra_drag", elytra);
+        JsonObject lava = new JsonObject();
+        lava.addProperty("overworldTicksPerBlock", lavaOverworldDelay);
+        lava.addProperty("overworldReach", lavaOverworldReach);
+        lava.addProperty("netherTicksPerBlock", lavaNetherDelay);
+        lava.addProperty("netherReach", lavaNetherReach);
+        sections.add("lava", lava);
         FlooflandConfig.writeSections(sections);
     }
 
@@ -147,6 +177,7 @@ public final class SettingsValues {
         elytra.maxFallDistance = elytraMaxFallDistance;
         elytra.cancelRockets = elytraCancelRockets;
         ElytraDrag.config = elytra;
+        LavaFlow.apply(lavaOverworldDelay, lavaOverworldReach, lavaNetherDelay, lavaNetherReach);
     }
 
     @Override
