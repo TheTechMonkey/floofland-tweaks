@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.techmonkey.flooflandtweaks.mixin.sortitout",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "SortButtonMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

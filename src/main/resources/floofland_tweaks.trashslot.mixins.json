@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.techmonkey.flooflandtweaks.mixin.trashslot",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "TrashSlotComponentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

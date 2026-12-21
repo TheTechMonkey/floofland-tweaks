@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "com.techmonkey.flooflandgui.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "client": ["GuiTextRenderStateMixin", "AbstractContainerScreenAccessor"],
-  "injectors": { "defaultRequire": 1 }
-}

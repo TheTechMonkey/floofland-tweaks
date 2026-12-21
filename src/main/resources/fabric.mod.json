@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "floofland_tweaks",
+  "version": "${version}",
+  "name": "Floofland Tweaks",
+  "description": "TechMonkey's small tweaks for the Floofland pack in one mod: Toss to Feed, Free Enchants, Distracting Trims, Elytra Drag, Smart Stacks, Wider Hoppers, Flat Bedrock, Grindstone Disenchantment, No Soliciting, Rail Placement Fix, Deco Loop Fix, Back Slot and GUI tweaks. Settings are in Mod Menu (config/floofland_tweaks.json) and come from the server; only operators can change them there.",
+  "authors": [
+    "TechMonkey"
+  ],
+  "contact": {
+    "sources": "https://github.com/TheTechMonkey/floofland-tweaks"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/floofland_tweaks/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.techmonkey.flooflandtweaks.FlooflandTweaks"
+    ],
+    "client": [
+      "com.techmonkey.flooflandtweaks.FlooflandTweaksClient"
+    ],
+    "modmenu": [
+      "com.techmonkey.flooflandtweaks.settings.modmenu.SettingsModMenu"
+    ]
+  },
+  "mixins": [
+    "floofland_tweaks.mixins.json",
+    {
+      "config": "floofland_tweaks.client.mixins.json",
+      "environment": "client"
+    },
+    "floofland_tweaks.decocraft.mixins.json",
+    {
+      "config": "floofland_tweaks.trashslot.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "floofland_tweaks.sortitout.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "fabric-api": ">=0.169.3",
+    "java": ">=25"
+  },
+  "suggests": {
+    "decocraft": "*",
+    "trinkets": "*",
+    "packedup": "*",
+    "trashslot": "*",
+    "sort_it_out": "*",
+    "modmenu": "*"
+  },
+  "breaks": {
+    "unlimited_stacks_mod": "*",
+    "dark_gui_text": "*",
+    "toss_to_feed": "*",
+    "free_enchants": "*",
+    "distracting_trims": "*",
+    "elytra_drag": "*",
+    "smart_stacks": "*",
+    "wider_hoppers": "*",
+    "flat_bedrock": "*",
+    "grindstone_disenchantment": "*",
+    "no_soliciting": "*",
+    "rail_placement_fix": "*",
+    "deco_loop_fix": "*",
+    "back_slot": "*",
+    "floofland_gui_tweaks": "*"
+  }
+}

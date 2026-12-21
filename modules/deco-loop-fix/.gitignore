@@ -1,7 +1,0 @@
-.gradle/
-build/
-run/
-*.iml
-.idea/
-libs/
-build-log.txt

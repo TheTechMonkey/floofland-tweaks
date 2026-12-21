@@ -1,9 +1,0 @@
-{
-  "required": true,
-  "package": "com.techmonkey.widerhoppers.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "mixins": ["HopperBlockEntityMixin"],
-  "injectors": {
-    "defaultRequire": 1
-  }
-}

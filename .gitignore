@@ -1,8 +1,8 @@
 build/
-modules/*/build/
-modules/*/run/
-modules/*/.gradle/
-modules/*/libs/
-modules/*/bin/
-modules/*/out/
-modules/*/build-log.txt
+.gradle/
+run/
+libs/
+bin/
+out/
+.idea/
+build-log.txt
