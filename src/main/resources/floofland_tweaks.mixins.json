@@ -6,6 +6,7 @@
   "mixins": [
     "AnimalMixin",
     "BaseRailBlockMixin",
+    "BlockDropsMixin",
     "BlockItemMixin",
     "BundleContentsMixin",
     "ComparatorSignalMixin",

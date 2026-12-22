@@ -76,9 +76,9 @@ public class SettingsScreen extends Screen {
         int total = COLUMN_WIDTH * 2 + GAP;
         int left = (width - total) / 2;
         int right = left + COLUMN_WIDTH + GAP;
-        // Left column: 5 headers and 7 rows; right column: 2 headers and 8 rows. Rows close up a little on small windows.
+        // Left column: 5 headers and 7 rows; right column: 3 headers and 7 rows. Rows close up a little on small windows.
         row = height >= 320 ? 24 : 21;
-        int contentHeight = Math.max(5 * HEADER + 7 * row, 2 * HEADER + 6 * row) + 8 + 20;
+        int contentHeight = Math.max(5 * HEADER + 7 * row, 3 * HEADER + 7 * row) + 8 + 20;
         topY = Math.max(36, (height - contentHeight) / 2 + 10);
 
         // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, then this computer's own setting.
@@ -115,7 +115,7 @@ public class SettingsScreen extends Screen {
         y += row;
         int leftEnd = y;
 
-        // Right column: Elytra Drag, then Lava Flow.
+        // Right column: Elytra Drag, Lava Flow, then Blocks.
         y = topY;
         y = header("Elytra Drag", right, y);
         shared(new ValueSlider(right, y, COLUMN_WIDTH, "Brake strength", SettingsValues.DRAG_MIN, SettingsValues.DRAG_MAX, SettingsValues.DRAG_STEP,
@@ -140,6 +140,10 @@ public class SettingsScreen extends Screen {
         y += row;
         shared(lavaSpeed(right, y, "Nether flow", working.lavaNetherDelay, v -> working.lavaNetherDelay = v),
                 "Time lava takes to flow each block in the Nether. Vanilla: 0.5 s.");
+        y += row;
+        y = header("Blocks", right, y);
+        shared(onOff(right, y, "Silk budding amethyst", working.silkTouchBuddingAmethyst, v -> working.silkTouchBuddingAmethyst = v),
+                "A Silk Touch pickaxe picks up budding amethyst so you can move it. Off is vanilla: it always breaks.");
         y += row;
 
         int buttonsY = Math.max(leftEnd, y) + 8;

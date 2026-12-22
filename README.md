@@ -17,8 +17,9 @@ Install it on the server and every client. Needs Fabric API.
 | Rail Placement Fix | Sneak-place rails to pick curves and slopes. |
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
-| Lava Flow | Set how fast lava flows and how far it reaches, separately for the Overworld and the Nether. |
+| Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
 | Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain. Both can be turned off. |
+| Silk Budding Amethyst | A Silk Touch pickaxe picks up budding amethyst (vanilla never drops it). Can be turned off. |
 | GUI tweaks | White titles for Default Dark Mode, TrashSlot alignment, Sort It Out sort buttons hidden. |
 
 ## Settings
@@ -31,8 +32,9 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 | `toss_to_feed` | `searchRange` (1 to 32 blocks) | 10 |
 | `grindstone` | `allowCurses` | false |
 | `elytra_drag` | `dragPerTick`, `minimumSpeed`, `maxFallDistance`, `cancelRockets` | 0.08, 0.15, 3, true |
-| `lava` | `overworldTicksPerBlock`, `overworldReach`, `netherTicksPerBlock`, `netherReach` (ticks 5 to 60, reach 1, 2, 3 or 7 blocks) | 30, 3, 30, 3 (vanilla Nether is 10, 7) |
+| `lava` | `overworldTicksPerBlock`, `netherTicksPerBlock` (5 to 60) | 30, 30 (vanilla Nether is 10) |
 | `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb` | true, true |
+| `blocks` | `silkTouchBuddingAmethyst` | true |
 | `client` | `showSortButtons` (this computer only) | false |
 
 The server's file decides: it is sent to everyone who joins, so all players use the same values. On a server only
@@ -47,6 +49,10 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.5.0
+
+Adds Silk Budding Amethyst: a Silk Touch pickaxe drops the block itself. Synced on/off setting under Blocks.
 
 ## 2.4.1
 

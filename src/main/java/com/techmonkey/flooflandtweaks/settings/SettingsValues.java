@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.techmonkey.flooflandtweaks.FlooflandConfig;
+import com.techmonkey.flooflandtweaks.buddingamethyst.BuddingAmethyst;
 import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
 import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
@@ -43,6 +44,8 @@ public final class SettingsValues {
     // Mob tweaks
     public boolean mobsSunBurn = true;
     public boolean mobsWetSpidersCantClimb = true;
+    // Blocks
+    public boolean silkTouchBuddingAmethyst = true;
 
     public SettingsValues copy() {
         return fromJson(toJson());
@@ -86,6 +89,7 @@ public final class SettingsValues {
         json.addProperty("lava.netherTicksPerBlock", lavaNetherDelay);
         json.addProperty("mobs.sunBurnsMonsters", mobsSunBurn);
         json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
+        json.addProperty("blocks.silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
         return json;
     }
 
@@ -104,6 +108,7 @@ public final class SettingsValues {
         v.lavaNetherDelay = FlooflandConfig.intOr(json, "lava.netherTicksPerBlock", v.lavaNetherDelay);
         v.mobsSunBurn = FlooflandConfig.boolOr(json, "mobs.sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
+        v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(json, "blocks.silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         return v.clamp();
     }
 
@@ -136,6 +141,8 @@ public final class SettingsValues {
         JsonObject mobs = FlooflandConfig.section(root, "mobs");
         v.mobsSunBurn = FlooflandConfig.boolOr(mobs, "sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(mobs, "wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
+        JsonObject blocks = FlooflandConfig.section(root, "blocks");
+        v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(blocks, "silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         return v.clamp();
     }
 
@@ -166,6 +173,9 @@ public final class SettingsValues {
         mobs.addProperty("sunBurnsMonsters", mobsSunBurn);
         mobs.addProperty("wetSpidersCantClimb", mobsWetSpidersCantClimb);
         sections.add("mobs", mobs);
+        JsonObject blocks = new JsonObject();
+        blocks.addProperty("silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
+        sections.add("blocks", blocks);
         FlooflandConfig.writeSections(sections);
     }
 
@@ -182,6 +192,7 @@ public final class SettingsValues {
         ElytraDrag.config = elytra;
         LavaFlow.apply(lavaOverworldDelay, lavaNetherDelay);
         MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
+        BuddingAmethyst.apply(silkTouchBuddingAmethyst);
     }
 
     @Override
