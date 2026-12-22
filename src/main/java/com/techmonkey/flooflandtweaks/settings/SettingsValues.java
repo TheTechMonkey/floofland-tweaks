@@ -37,11 +37,9 @@ public final class SettingsValues {
     public double elytraMinimumSpeed = 0.15;
     public double elytraMaxFallDistance = 3.0;
     public boolean elytraCancelRockets = true;
-    // Lava Flow (ticks per block and blocks of reach). Nether defaults match the Overworld on purpose.
+    // Lava Flow (ticks per block; spread stays vanilla). Nether speed defaults to the Overworld's on purpose.
     public int lavaOverworldDelay = 30;
-    public int lavaOverworldReach = 3;
     public int lavaNetherDelay = 30;
-    public int lavaNetherReach = 3;
     // Mob tweaks
     public boolean mobsSunBurn = true;
     public boolean mobsWetSpidersCantClimb = true;
@@ -59,8 +57,6 @@ public final class SettingsValues {
         elytraMaxFallDistance = snap(elytraMaxFallDistance, FALL_MIN, FALL_MAX, FALL_STEP, 3.0);
         lavaOverworldDelay = (int) snap(lavaOverworldDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
         lavaNetherDelay = (int) snap(lavaNetherDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
-        lavaOverworldReach = LavaFlow.snapReach(lavaOverworldReach);
-        lavaNetherReach = LavaFlow.snapReach(lavaNetherReach);
         return this;
     }
 
@@ -87,9 +83,7 @@ public final class SettingsValues {
         json.addProperty("elytra_drag.maxFallDistance", elytraMaxFallDistance);
         json.addProperty("elytra_drag.cancelRockets", elytraCancelRockets);
         json.addProperty("lava.overworldTicksPerBlock", lavaOverworldDelay);
-        json.addProperty("lava.overworldReach", lavaOverworldReach);
         json.addProperty("lava.netherTicksPerBlock", lavaNetherDelay);
-        json.addProperty("lava.netherReach", lavaNetherReach);
         json.addProperty("mobs.sunBurnsMonsters", mobsSunBurn);
         json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
         return json;
@@ -107,9 +101,7 @@ public final class SettingsValues {
         v.elytraMaxFallDistance = FlooflandConfig.doubleOr(json, "elytra_drag.maxFallDistance", v.elytraMaxFallDistance);
         v.elytraCancelRockets = FlooflandConfig.boolOr(json, "elytra_drag.cancelRockets", v.elytraCancelRockets);
         v.lavaOverworldDelay = FlooflandConfig.intOr(json, "lava.overworldTicksPerBlock", v.lavaOverworldDelay);
-        v.lavaOverworldReach = FlooflandConfig.intOr(json, "lava.overworldReach", v.lavaOverworldReach);
         v.lavaNetherDelay = FlooflandConfig.intOr(json, "lava.netherTicksPerBlock", v.lavaNetherDelay);
-        v.lavaNetherReach = FlooflandConfig.intOr(json, "lava.netherReach", v.lavaNetherReach);
         v.mobsSunBurn = FlooflandConfig.boolOr(json, "mobs.sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         return v.clamp();
@@ -140,9 +132,7 @@ public final class SettingsValues {
         v.elytraCancelRockets = FlooflandConfig.boolOr(elytra, "cancelRockets", v.elytraCancelRockets);
         JsonObject lava = FlooflandConfig.section(root, "lava");
         v.lavaOverworldDelay = FlooflandConfig.intOr(lava, "overworldTicksPerBlock", v.lavaOverworldDelay);
-        v.lavaOverworldReach = FlooflandConfig.intOr(lava, "overworldReach", v.lavaOverworldReach);
         v.lavaNetherDelay = FlooflandConfig.intOr(lava, "netherTicksPerBlock", v.lavaNetherDelay);
-        v.lavaNetherReach = FlooflandConfig.intOr(lava, "netherReach", v.lavaNetherReach);
         JsonObject mobs = FlooflandConfig.section(root, "mobs");
         v.mobsSunBurn = FlooflandConfig.boolOr(mobs, "sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(mobs, "wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
@@ -170,9 +160,7 @@ public final class SettingsValues {
         sections.add("elytra_drag", elytra);
         JsonObject lava = new JsonObject();
         lava.addProperty("overworldTicksPerBlock", lavaOverworldDelay);
-        lava.addProperty("overworldReach", lavaOverworldReach);
         lava.addProperty("netherTicksPerBlock", lavaNetherDelay);
-        lava.addProperty("netherReach", lavaNetherReach);
         sections.add("lava", lava);
         JsonObject mobs = new JsonObject();
         mobs.addProperty("sunBurnsMonsters", mobsSunBurn);
@@ -192,7 +180,7 @@ public final class SettingsValues {
         elytra.maxFallDistance = elytraMaxFallDistance;
         elytra.cancelRockets = elytraCancelRockets;
         ElytraDrag.config = elytra;
-        LavaFlow.apply(lavaOverworldDelay, lavaOverworldReach, lavaNetherDelay, lavaNetherReach);
+        LavaFlow.apply(lavaOverworldDelay, lavaNetherDelay);
         MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
     }
 

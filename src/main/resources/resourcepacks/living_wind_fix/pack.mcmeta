@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "Floofland Tweaks: Living Wind fixes",
+    "pack_format": 104,
+    "min_format": [1, 0],
+    "max_format": [999, 0]
+  }
+}

@@ -1,7 +1,6 @@
 package com.techmonkey.flooflandtweaks.settings.modmenu;
 
 import com.techmonkey.flooflandtweaks.guitweaks.GuiTweaksSettings;
-import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
 import com.techmonkey.flooflandtweaks.settings.FlooflandSettingsClient;
 import com.techmonkey.flooflandtweaks.settings.SettingsValues;
 import com.techmonkey.flooflandtweaks.settings.UpdateSettingsPayload;
@@ -79,7 +78,7 @@ public class SettingsScreen extends Screen {
         int right = left + COLUMN_WIDTH + GAP;
         // Left column: 5 headers and 7 rows; right column: 2 headers and 8 rows. Rows close up a little on small windows.
         row = height >= 320 ? 24 : 21;
-        int contentHeight = Math.max(5 * HEADER + 7 * row, 2 * HEADER + 8 * row) + 8 + 20;
+        int contentHeight = Math.max(5 * HEADER + 7 * row, 2 * HEADER + 6 * row) + 8 + 20;
         topY = Math.max(36, (height - contentHeight) / 2 + 10);
 
         // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, then this computer's own setting.
@@ -139,14 +138,8 @@ public class SettingsScreen extends Screen {
         shared(lavaSpeed(right, y, "Overworld flow", working.lavaOverworldDelay, v -> working.lavaOverworldDelay = v),
                 "Time lava takes to flow each block in the Overworld and the End. Vanilla: 1.5 s.");
         y += row;
-        shared(lavaReach(right, y, "Overworld reach", working.lavaOverworldReach, v -> working.lavaOverworldReach = v),
-                "How many blocks lava flows out from its source in the Overworld and the End. Vanilla: 3.");
-        y += row;
         shared(lavaSpeed(right, y, "Nether flow", working.lavaNetherDelay, v -> working.lavaNetherDelay = v),
                 "Time lava takes to flow each block in the Nether. Vanilla: 0.5 s.");
-        y += row;
-        shared(lavaReach(right, y, "Nether reach", working.lavaNetherReach, v -> working.lavaNetherReach = v),
-                "How many blocks lava flows out from its source in the Nether. Vanilla: 7.");
         y += row;
 
         int buttonsY = Math.max(leftEnd, y) + 8;
@@ -158,19 +151,6 @@ public class SettingsScreen extends Screen {
     private ValueSlider lavaSpeed(int x, int y, String label, int ticks, java.util.function.IntConsumer set) {
         return new ValueSlider(x, y, COLUMN_WIDTH, label, SettingsValues.LAVA_DELAY_MIN, SettingsValues.LAVA_DELAY_MAX, SettingsValues.LAVA_DELAY_STEP,
                 ticks, v -> seconds((int) v) + " s", v -> set.accept((int) v));
-    }
-
-    /** Lava reach: the slider steps through the reaches lava can have (1, 2, 3 or 7 blocks). */
-    private ValueSlider lavaReach(int x, int y, String label, int blocks, java.util.function.IntConsumer set) {
-        int[] choices = LavaFlow.REACH_CHOICES;
-        int index = 0;
-        for (int i = 0; i < choices.length; i++) {
-            if (choices[i] == LavaFlow.snapReach(blocks)) {
-                index = i;
-            }
-        }
-        return new ValueSlider(x, y, COLUMN_WIDTH, label, 0, choices.length - 1, 1, index,
-                v -> choices[(int) v] + (choices[(int) v] == 1 ? " block" : " blocks"), v -> set.accept(choices[(int) v]));
     }
 
     private static String seconds(int ticks) {

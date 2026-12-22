@@ -5,6 +5,10 @@ import com.techmonkey.flooflandtweaks.nosoliciting.NoSoliciting;
 import com.techmonkey.flooflandtweaks.settings.FlooflandSettings;
 import com.techmonkey.flooflandtweaks.smartstacks.SmartStacks;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,6 +30,12 @@ public final class FlooflandTweaks implements ModInitializer {
         new SmartStacks().onInitialize();
         new GrindstoneDisenchantment().onInitialize();
         new NoSoliciting().onInitialize();
+        // Living Wind's anemometer used the copper pickaxe's shape and took that recipe over. Its own recipe file loads
+        // after ours as a plain mod data file, so the fix ships as an always-on built-in data pack, which loads on top.
+        if (FabricLoader.getInstance().isModLoaded("livingwind")) {
+            FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container -> ResourceLoader.registerBuiltinPack(id("living_wind_fix"), container,
+                    Component.literal("Floofland Tweaks: Living Wind fixes"), PackActivationType.ALWAYS_ENABLED));
+        }
         new FlooflandSettings().onInitialize();
     }
 }

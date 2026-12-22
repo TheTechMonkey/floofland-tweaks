@@ -48,6 +48,14 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
 
+## 2.4.1
+
+- Living Wind's anemometer gets its own recipe (copper on the two top corners, copper in the middle, stick below)
+  because its original shape was the copper pickaxe's and took that recipe over. It ships as an always-on built-in
+  data pack (Living Wind's own file would otherwise win) and only applies when Living Wind is installed.
+- Lava Flow keeps only the speed settings; how far lava spreads is back to vanilla in every dimension (the reach
+  sliders could only give 1, 2, 3 or 7 blocks).
+
 ## 2.4.0
 
 Removes No Floating Islands: Moog's Voyager Structures left the pack, so the two Lithostitched modifiers that
