@@ -3,7 +3,7 @@
   "id": "floofland_tweaks",
   "version": "${version}",
   "name": "Floofland Tweaks",
-  "description": "TechMonkey's small tweaks for the Floofland pack in one mod: Toss to Feed, Free Enchants, Distracting Trims, Elytra Drag, Smart Stacks, Wider Hoppers, Flat Bedrock, Grindstone Disenchantment, No Soliciting, Rail Placement Fix, Deco Loop Fix, Back Slot and GUI tweaks. Settings are in Mod Menu (config/floofland_tweaks.json) and come from the server; only operators can change them there.",
+  "description": "TechMonkey's small tweaks for the Floofland pack in one mod: Toss to Feed, Free Enchants, Distracting Trims, Elytra Drag, Smart Stacks, Wider Hoppers, Flat Bedrock, Grindstone Disenchantment, No Soliciting, Fog Block, Rail Placement Fix, Deco Loop Fix, Back Slot and GUI tweaks. Settings are in Mod Menu (config/floofland_tweaks.json) and come from the server; only operators can change them there.",
   "authors": [
     "TechMonkey"
   ],

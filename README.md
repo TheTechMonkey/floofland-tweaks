@@ -14,6 +14,7 @@ Install it on the server and every client. Needs Fabric API.
 | Flat Bedrock | One flat bedrock layer in the Overworld floor and the Nether floor and roof (new chunks only). |
 | Grindstone Disenchantment | Pick, split or combine enchantments into books at a grindstone. |
 | No Soliciting | A sign (`floofland_tweaks:no_soliciting_sign`) that keeps wandering traders out of an area. |
+| Fog Block | A block (`floofland_tweaks:fog_block`, crafted from glass, wool and an amethyst shard) that makes low fog in the open space above it, also through up to 4 blocks of floor. Right-click it for color, thickness, height, spread and glow. |
 | Rail Placement Fix | Sneak-place rails to pick curves and slopes. |
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
@@ -50,6 +51,15 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.7.0
+
+Adds the Fog Block. Fog flows from the open space above it along the floor, around things and through doorways, not
+through walls. The settings are saved in the block and sent to everyone; the screen previews changes live. Each
+player's game draws the fog itself (about 130 big, faint sheets by default), so the server does no work for it.
+With Iris, the shader pack must keep faint particles and not darken them. Complementary needs two edits (the Floofland
+pack's copy has them): `alphaTest.gbuffers_textured=GREATER 0.004` in `shaders.properties`, and in
+`lib/lighting/mainLighting.glsl` `vanillaAO = 1.0;` for `GBUFFERS_TEXTURED` after `vanillaAO = glColor.a;`.
 
 ## 2.6.0
 

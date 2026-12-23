@@ -1,5 +1,6 @@
 package com.techmonkey.flooflandtweaks;
 
+import com.techmonkey.flooflandtweaks.fog.FogBlocks;
 import com.techmonkey.flooflandtweaks.grindstone.GrindstoneDisenchantment;
 import com.techmonkey.flooflandtweaks.nosoliciting.NoSoliciting;
 import com.techmonkey.flooflandtweaks.settings.FlooflandSettings;
@@ -30,6 +31,7 @@ public final class FlooflandTweaks implements ModInitializer {
         new SmartStacks().onInitialize();
         new GrindstoneDisenchantment().onInitialize();
         new NoSoliciting().onInitialize();
+        new FogBlocks().onInitialize();
         // Living Wind's anemometer used the copper pickaxe's shape and took that recipe over. Its own recipe file loads
         // after ours as a plain mod data file, so the fix ships as an always-on built-in data pack, which loads on top.
         if (FabricLoader.getInstance().isModLoaded("livingwind")) {
