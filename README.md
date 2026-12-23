@@ -14,7 +14,7 @@ Install it on the server and every client. Needs Fabric API.
 | Flat Bedrock | One flat bedrock layer in the Overworld floor and the Nether floor and roof (new chunks only). |
 | Grindstone Disenchantment | Pick, split or combine enchantments into books at a grindstone. |
 | No Soliciting | A sign (`floofland_tweaks:no_soliciting_sign`) that keeps wandering traders out of an area. |
-| Fog Block | A block (`floofland_tweaks:fog_block`, crafted from glass, wool and an amethyst shard) that makes low fog in the open space above it, also through up to 4 blocks of floor. Up high it pours over the edge and spreads out below. Right-click it for color, thickness, height, spread and glow. |
+| Fog Block | A block (`floofland_tweaks:fog_block`, crafted from glass, wool and an amethyst shard) that makes low fog in the open space above it, also through up to 4 blocks of floor. Right-click it for color, thickness, height, spread and glow. |
 | Rail Placement Fix | Sneak-place rails to pick curves and slopes. |
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
@@ -51,12 +51,6 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
-
-## 2.9.0
-
-Fog from a Fog Block flows down. Where the floor ends it pours over the edge, up to 32 blocks down, and spreads out where
-it lands; over a deeper drop it thins out in the air. A block up in the air, or on a small pillar, keeps a cloud around
-itself. A block in a ceiling with nothing open above it lets its fog down into the room below.
 
 ## 2.8.0
 

@@ -49,7 +49,7 @@ public final class FogScreen extends Screen {
         add(new ValueSlider(x, y += ROW, w, "Height", FogSettings.HEIGHT_MIN, FogSettings.HEIGHT_MAX, 1, height, FogScreen::whole,
                 v -> { height = (int) v; preview(); }), "About how many blocks up from the floor the fog reaches.");
         add(new ValueSlider(x, y += ROW, w, "Spread", FogSettings.SPREAD_MIN, FogSettings.SPREAD_MAX, 1, spread, FogScreen::whole,
-                v -> { spread = (int) v; preview(); }), "How many blocks the fog reaches out along the floor. It flows around things and through doorways, not through walls. Up high, it pours over the edge and spreads out below.");
+                v -> { spread = (int) v; preview(); }), "How many blocks the fog reaches out along the floor. It flows around things and through doorways, not through walls or down drops of more than 3 blocks.");
         add(new ValueSlider(x, y += ROW, w, "Glow", FogSettings.GLOW_MIN, FogSettings.GLOW_MAX, 1, glow, v -> v == 0 ? "off" : whole(v),
                 v -> { glow = (int) v; preview(); }), "How bright the fog is in the dark. It doesn't light up blocks or stop mobs. Off means it is only as bright as the place around it.");
         int bottom = top + PANEL_HEIGHT - 28;
