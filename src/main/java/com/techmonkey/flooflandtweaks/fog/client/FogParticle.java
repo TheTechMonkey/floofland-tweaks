@@ -17,7 +17,7 @@ public final class FogParticle extends SingleQuadParticle {
     private static final float LIFE_SPAN = 160.0F, SWITCH_TICKS = 20.0F;
 
     private final FogEmitter emitter;
-    private final int version, glow;
+    private final int version;
     private final float strength;
     private final double driftX, driftZ;
     /** Fades the whole sheet in when it appears and out when its block is changed or removed. */
@@ -27,10 +27,7 @@ public final class FogParticle extends SingleQuadParticle {
         super(level, x, y, z, sprite);
         this.emitter = emitter;
         version = emitter == null ? 0 : emitter.version;
-        FogSettings settings = emitter == null ? FogSettings.DEFAULT : emitter.settings;
-        glow = settings.glow();
-        FogSettings.Color color = settings.fogColor();
-        setColor(color.red, color.green, color.blue);
+        recolor();
         this.strength = strength * (0.7F + random.nextFloat() * 0.6F);
         hasPhysics = false;
         gravity = 0.0F;
@@ -41,6 +38,15 @@ public final class FogParticle extends SingleQuadParticle {
         driftZ = Math.sin(angle) * speed;
         roll = oRoll = (random.nextFloat() - 0.5F) * 0.25F;
         alpha = 0;
+    }
+
+    private FogSettings settings() {
+        return emitter == null ? FogSettings.DEFAULT : emitter.settings;
+    }
+
+    private void recolor() {
+        int color = settings().color();
+        setColor((color >> 16 & 255) / 255.0F, (color >> 8 & 255) / 255.0F, (color & 255) / 255.0F);
     }
 
     /** For filling an empty area at once, so the sheets don't all fade together. */
@@ -61,6 +67,7 @@ public final class FogParticle extends SingleQuadParticle {
             remove();
             return;
         }
+        recolor();
         setPos(x + driftX, y, z + driftZ);
     }
 
@@ -71,7 +78,7 @@ public final class FogParticle extends SingleQuadParticle {
     @Override
     protected int getLightCoords(float partial) {
         int light = super.getLightCoords(partial);
-        return LightCoordsUtil.pack(Math.max(LightCoordsUtil.block(light), glow), LightCoordsUtil.sky(light));
+        return LightCoordsUtil.pack(Math.max(LightCoordsUtil.block(light), settings().glow()), LightCoordsUtil.sky(light));
     }
 
     @Override

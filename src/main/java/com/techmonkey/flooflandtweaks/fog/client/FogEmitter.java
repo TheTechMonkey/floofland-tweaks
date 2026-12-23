@@ -60,6 +60,10 @@ public final class FogEmitter {
         if (!block.settings().equals(wanted)) {
             wanted = block.settings();
             settle = settings == null ? 0 : SETTLE_TICKS;
+            if (settings != null) {
+                // Color and glow show at once, on the fog that is already there.
+                settings = new FogSettings(wanted.color(), settings.thickness(), settings.height(), settings.spread(), wanted.glow());
+            }
         }
         if (!wanted.equals(settings) && settle-- <= 0) {
             settings = wanted;

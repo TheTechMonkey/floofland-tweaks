@@ -52,6 +52,11 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
 
+## 2.8.0
+
+The Fog Block takes any color: 72 swatches, a shade square with a rainbow bar, or a web color code. Color and glow
+changes show at once on the fog that is already there. Fog blocks from 2.7.0 keep their colors.
+
 ## 2.7.0
 
 Adds the Fog Block. Fog flows from the open space above it along the floor, around things and through doorways, not
