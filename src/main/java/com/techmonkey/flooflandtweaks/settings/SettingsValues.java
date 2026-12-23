@@ -9,6 +9,7 @@ import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
 import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
 import com.techmonkey.flooflandtweaks.mobtweaks.MobTweaks;
+import com.techmonkey.flooflandtweaks.smartstacks.SmartStacks;
 import com.techmonkey.flooflandtweaks.tosstofeed.FoodSeeker;
 import com.techmonkey.flooflandtweaks.widerhoppers.WiderHoppersConfig;
 import java.util.Objects;
@@ -46,6 +47,8 @@ public final class SettingsValues {
     public boolean mobsWetSpidersCantClimb = true;
     // Blocks
     public boolean silkTouchBuddingAmethyst = true;
+    // Items
+    public boolean stackSingleItems = true;
 
     public SettingsValues copy() {
         return fromJson(toJson());
@@ -90,6 +93,7 @@ public final class SettingsValues {
         json.addProperty("mobs.sunBurnsMonsters", mobsSunBurn);
         json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
         json.addProperty("blocks.silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
+        json.addProperty("items.stackSingleItems", stackSingleItems);
         return json;
     }
 
@@ -109,6 +113,7 @@ public final class SettingsValues {
         v.mobsSunBurn = FlooflandConfig.boolOr(json, "mobs.sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(json, "blocks.silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
+        v.stackSingleItems = FlooflandConfig.boolOr(json, "items.stackSingleItems", v.stackSingleItems);
         return v.clamp();
     }
 
@@ -143,6 +148,8 @@ public final class SettingsValues {
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(mobs, "wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         JsonObject blocks = FlooflandConfig.section(root, "blocks");
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(blocks, "silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
+        JsonObject items = FlooflandConfig.section(root, "items");
+        v.stackSingleItems = FlooflandConfig.boolOr(items, "stackSingleItems", v.stackSingleItems);
         return v.clamp();
     }
 
@@ -176,6 +183,9 @@ public final class SettingsValues {
         JsonObject blocks = new JsonObject();
         blocks.addProperty("silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
         sections.add("blocks", blocks);
+        JsonObject items = new JsonObject();
+        items.addProperty("stackSingleItems", stackSingleItems);
+        sections.add("items", items);
         FlooflandConfig.writeSections(sections);
     }
 
@@ -193,6 +203,7 @@ public final class SettingsValues {
         LavaFlow.apply(lavaOverworldDelay, lavaNetherDelay);
         MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
         BuddingAmethyst.apply(silkTouchBuddingAmethyst);
+        SmartStacks.apply(stackSingleItems);
     }
 
     @Override

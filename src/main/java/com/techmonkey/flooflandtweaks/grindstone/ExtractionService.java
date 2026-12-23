@@ -6,6 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -37,6 +38,28 @@ public final class ExtractionService {
             return;
         }
 
+        // Enchanted books stack (Smart Stacks): work on one and leave the rest in the slot.
+        if (source.getCount() > 1) {
+            ItemStack rest = source.copyWithCount(source.getCount() - 1);
+            ItemStack single = source.copyWithCount(1);
+            menu.getSlot(SOURCE).set(single);
+            extract(player, menu, single, request);
+            ItemStack worked = menu.getSlot(SOURCE).getItem();
+            if (ItemStack.isSameItemSameComponents(worked, rest)) {
+                rest.grow(worked.getCount());
+                menu.getSlot(SOURCE).set(rest);
+            } else {
+                ItemStack finished = worked.copy();
+                menu.getSlot(SOURCE).set(rest);
+                player.getInventory().placeItemBackInInventory(finished, Prediction.SERVER_ONLY);
+            }
+            menu.broadcastChanges();
+            return;
+        }
+        extract(player, menu, source, request);
+    }
+
+    private static void extract(ServerPlayer player, GrindstoneMenu menu, ItemStack source, ExtractRequestPayload request) {
         if (request.mode() == ExtractRequestPayload.MODE_ALL) {
             extractAll(player, menu, source);
             return;

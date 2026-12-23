@@ -9,7 +9,7 @@ Install it on the server and every client. Needs Fabric API.
 | Free Enchants | Any enchantments can be combined; Infinity bows fire without an arrow in the inventory. |
 | Distracting Trims | Armor with a gold trim counts as gold, so piglins stay neutral. |
 | Elytra Drag | Sneak while gliding to brake. |
-| Smart Stacks | Items that already stack go over a billion; single items stay single. |
+| Smart Stacks | Items that already stack go over a billion. So do potions, water bottles, stews, filled buckets (not ones with a mob), boats, minecarts, beds, cakes, saddles, enchanted books, banner patterns and goat horns, and using one takes one. Tools, weapons, armor, discs, totems, shulker boxes and bundles stay single. Single items can be turned off. |
 | Wider Hoppers | Hoppers pick up items from a wider area. |
 | Flat Bedrock | One flat bedrock layer in the Overworld floor and the Nether floor and roof (new chunks only). |
 | Grindstone Disenchantment | Pick, split or combine enchantments into books at a grindstone. |
@@ -35,6 +35,7 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 | `lava` | `overworldTicksPerBlock`, `netherTicksPerBlock` (5 to 60) | 30, 30 (vanilla Nether is 10) |
 | `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb` | true, true |
 | `blocks` | `silkTouchBuddingAmethyst` | true |
+| `items` | `stackSingleItems` | true |
 | `client` | `showSortButtons` (this computer only) | false |
 
 The server's file decides: it is sent to everyone who joins, so all players use the same values. On a server only
@@ -49,6 +50,12 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.6.0
+
+Smart Stacks also stacks items vanilla keeps single (list above). Only identical ones stack. Using one takes one:
+powder snow buckets, the anvil and the grindstone needed fixes for that. Shift-clicking an anvil result does one job.
+Synced on/off setting under Blocks and Items; turned off, existing stacks stay but no new ones form.
 
 ## 2.5.0
 
