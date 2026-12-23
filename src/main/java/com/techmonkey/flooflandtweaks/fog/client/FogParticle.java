@@ -6,15 +6,20 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-/** One big, very faint sheet of fog: fades in and out slowly, drifts, and thins out right in front of the camera. */
+/** One big, very faint sheet of fog: fades in and out slowly, drifts (or falls), and thins out right in front of the camera. */
 public final class FogParticle extends SingleQuadParticle {
     /** How many times wider than tall the fog in the picture is. */
     static final float FLATNESS = 2.8F;
     static final float AVERAGE_LIFE = 320.0F;
     private static final float LIFE_SPAN = 160.0F, SWITCH_TICKS = 20.0F;
+    /** Blocks a tick, after a slow start of about START_TICKS. */
+    static final float FALL_SPEED = 0.055F;
+    private static final float START_TICKS = 15.0F;
 
     private final FogEmitter emitter;
     private final int version;
@@ -22,6 +27,8 @@ public final class FogParticle extends SingleQuadParticle {
     private final double driftX, driftZ;
     /** Fades the whole sheet in when it appears and out when its block is changed or removed. */
     private float shown, oldShown;
+    private boolean falling, endless, blocked;
+    private double startX, startY, startZ, outX, outZ;
 
     FogParticle(ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite, FogEmitter emitter, float size, float strength) {
         super(level, x, y, z, sprite);
@@ -52,6 +59,31 @@ public final class FogParticle extends SingleQuadParticle {
     /** For filling an empty area at once, so the sheets don't all fade together. */
     void startAnywhere() {
         age = random.nextInt(lifetime);
+        if (falling) {
+            followFall();
+            xo = x;
+            yo = y;
+            zo = z;
+        }
+    }
+
+    /** Makes this a tall streak that goes out over an edge and sinks this many blocks. Endless ones thin out on the way. */
+    void fall(int blocks, int outX, int outZ, boolean endless) {
+        falling = true;
+        this.endless = endless;
+        startX = x;
+        startY = y;
+        startZ = z;
+        double out = 0.5 + random.nextDouble() * 0.5;
+        this.outX = outX * out;
+        this.outZ = outZ * out;
+        lifetime = (int) (blocks / FALL_SPEED + START_TICKS);
+        roll = oRoll = (float) (Math.PI / 2) + (random.nextFloat() - 0.5F) * 0.3F;
+    }
+
+    private void followFall() {
+        double begun = 1.0 - Math.exp(-age / START_TICKS);
+        setPos(startX + outX * begun + driftX * age * 0.3, startY - FALL_SPEED * (age - START_TICKS * begun), startZ + outZ * begun + driftZ * age * 0.3);
     }
 
     /** Moves by its own drift only, so wind from other mods doesn't blow the fog away. */
@@ -61,14 +93,22 @@ public final class FogParticle extends SingleQuadParticle {
         yo = y;
         zo = z;
         oldShown = shown;
-        boolean leaving = emitter != null && (emitter.gone || emitter.version != version);
+        if (falling && age % 10 == 0 && !FogEmitter.open(level, new BlockPos.MutableBlockPos(), Mth.floor(x), Mth.floor(y), Mth.floor(z))) {
+            // Something was built in its way.
+            blocked = true;
+        }
+        boolean leaving = blocked || emitter != null && (emitter.gone || emitter.version != version);
         shown = Math.max(0.0F, Math.min(1.0F, shown + (leaving ? -1 : 1) / SWITCH_TICKS));
         if (++age >= lifetime || (leaving && shown <= 0)) {
             remove();
             return;
         }
         recolor();
-        setPos(x + driftX, y, z + driftZ);
+        if (falling) {
+            followFall();
+        } else {
+            setPos(x + driftX, y, z + driftZ);
+        }
     }
 
     @Override
@@ -83,7 +123,8 @@ public final class FogParticle extends SingleQuadParticle {
 
     @Override
     public void extract(QuadParticleRenderState state, Camera camera, float partial) {
-        float life = (float) Math.sin(Math.min(1.0F, (age + partial) / lifetime) * Math.PI);
+        float part = Math.min(1.0F, (age + partial) / lifetime);
+        float life = falling ? Math.min(1.0F, (age + partial) / 20.0F) * Math.min(1.0F, (1.0F - part) * (endless ? 1.4F : 5.0F)) : (float) Math.sin(part * Math.PI);
         float near = Math.max(0.0F, Math.min(1.0F, (float) (camera.position().distanceTo(new Vec3(x, y, z)) - 1.0) / 3.5F));
         alpha = strength * life * near * (oldShown + (shown - oldShown) * partial);
         if (alpha > 0.003F) {
