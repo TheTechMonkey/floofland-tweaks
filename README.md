@@ -56,6 +56,12 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
 
+## 2.11.0
+
+Katters Structures no longer makes its sky buildings (sky villages, sky dungeons, sky decorations, skyrtles). Everything
+else in it stays. This is an always-on built-in data pack (`resourcepacks/no_sky_buildings`) that replaces Katters'
+overworld structure list and only applies when Katters Structures is installed. Buildings that already exist stay.
+
 ## 2.10.0
 
 Adds All Recipes (every player gets every recipe on joining, and new ones within 5 seconds of a `/reload` or a recipe
