@@ -30,7 +30,8 @@
     "PlayerMixin",
     "SolidBucketItemMixin",
     "SpiderClimbMixin",
-    "WanderingTraderSpawnerMixin"
+    "WanderingTraderSpawnerMixin",
+    "PlayerAdvancementsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

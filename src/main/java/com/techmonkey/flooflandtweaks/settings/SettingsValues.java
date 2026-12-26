@@ -9,6 +9,7 @@ import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
 import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
 import com.techmonkey.flooflandtweaks.mobtweaks.MobTweaks;
+import com.techmonkey.flooflandtweaks.playertweaks.PlayerTweaks;
 import com.techmonkey.flooflandtweaks.smartstacks.SmartStacks;
 import com.techmonkey.flooflandtweaks.tosstofeed.FoodSeeker;
 import com.techmonkey.flooflandtweaks.widerhoppers.WiderHoppersConfig;
@@ -49,6 +50,10 @@ public final class SettingsValues {
     public boolean silkTouchBuddingAmethyst = true;
     // Items
     public boolean stackSingleItems = true;
+    // Players
+    public boolean unlockAllRecipes = true;
+    public boolean quietAdvancements = true;
+    public boolean hidePopUps = true;
 
     public SettingsValues copy() {
         return fromJson(toJson());
@@ -94,6 +99,9 @@ public final class SettingsValues {
         json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
         json.addProperty("blocks.silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
         json.addProperty("items.stackSingleItems", stackSingleItems);
+        json.addProperty("players.unlockAllRecipes", unlockAllRecipes);
+        json.addProperty("players.quietAdvancements", quietAdvancements);
+        json.addProperty("players.hidePopUps", hidePopUps);
         return json;
     }
 
@@ -114,6 +122,9 @@ public final class SettingsValues {
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(json, "blocks.silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         v.stackSingleItems = FlooflandConfig.boolOr(json, "items.stackSingleItems", v.stackSingleItems);
+        v.unlockAllRecipes = FlooflandConfig.boolOr(json, "players.unlockAllRecipes", v.unlockAllRecipes);
+        v.quietAdvancements = FlooflandConfig.boolOr(json, "players.quietAdvancements", v.quietAdvancements);
+        v.hidePopUps = FlooflandConfig.boolOr(json, "players.hidePopUps", v.hidePopUps);
         return v.clamp();
     }
 
@@ -150,6 +161,10 @@ public final class SettingsValues {
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(blocks, "silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         JsonObject items = FlooflandConfig.section(root, "items");
         v.stackSingleItems = FlooflandConfig.boolOr(items, "stackSingleItems", v.stackSingleItems);
+        JsonObject players = FlooflandConfig.section(root, "players");
+        v.unlockAllRecipes = FlooflandConfig.boolOr(players, "unlockAllRecipes", v.unlockAllRecipes);
+        v.quietAdvancements = FlooflandConfig.boolOr(players, "quietAdvancements", v.quietAdvancements);
+        v.hidePopUps = FlooflandConfig.boolOr(players, "hidePopUps", v.hidePopUps);
         return v.clamp();
     }
 
@@ -186,6 +201,11 @@ public final class SettingsValues {
         JsonObject items = new JsonObject();
         items.addProperty("stackSingleItems", stackSingleItems);
         sections.add("items", items);
+        JsonObject players = new JsonObject();
+        players.addProperty("unlockAllRecipes", unlockAllRecipes);
+        players.addProperty("quietAdvancements", quietAdvancements);
+        players.addProperty("hidePopUps", hidePopUps);
+        sections.add("players", players);
         FlooflandConfig.writeSections(sections);
     }
 
@@ -204,6 +224,7 @@ public final class SettingsValues {
         MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
         BuddingAmethyst.apply(silkTouchBuddingAmethyst);
         SmartStacks.apply(stackSingleItems);
+        PlayerTweaks.apply(unlockAllRecipes, quietAdvancements, hidePopUps);
     }
 
     @Override

@@ -6,7 +6,11 @@
   "client": [
     "AbstractContainerScreenAccessor",
     "GuiTextRenderStateMixin",
-    "ItemCountTextMixin"
+    "ItemCountTextMixin",
+    "ClientAdvancementsMixin",
+    "ClientPacketListenerMixin",
+    "GuiMixin",
+    "RecipeToastMixin"
   ],
   "injectors": {
     "defaultRequire": 1

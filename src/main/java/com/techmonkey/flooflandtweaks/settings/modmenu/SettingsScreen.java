@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -41,8 +42,16 @@ public class SettingsScreen extends Screen {
     private final boolean originalSortButtons;
     private boolean sortButtons;
     private final List<Header> headers = new ArrayList<>();
+    private record Placed(AbstractWidget widget, int y) {}
+
+    /** The controls between the title and the Done button, with their positions before scrolling. */
+    private final List<Placed> controls = new ArrayList<>();
     private int topY;
     private int row = 24;
+    private int viewTop;
+    private int viewBottom;
+    private int maxScroll;
+    private int scroll;
 
     public SettingsScreen(Screen parent) {
         super(Component.literal("Floofland Tweaks"));
@@ -73,15 +82,20 @@ public class SettingsScreen extends Screen {
     @Override
     protected void init() {
         headers.clear();
+        controls.clear();
         int total = COLUMN_WIDTH * 2 + GAP;
         int left = (width - total) / 2;
         int right = left + COLUMN_WIDTH + GAP;
-        // Left column: 5 headers and 7 rows; right column: 3 headers and 8 rows. Rows close up a little on small windows.
-        row = height >= 320 ? 24 : 21;
-        int contentHeight = Math.max(5 * HEADER + 7 * row, 3 * HEADER + 8 * row) + 8 + 20;
+        // Left column: 5 headers and 9 rows; right column: 4 headers and 9 rows. Rows close up a little on small windows.
+        row = height >= 340 ? 24 : 21;
+        int contentHeight = Math.max(5 * HEADER + 9 * row, 4 * HEADER + 9 * row) + 8 + 20;
         topY = Math.max(36, (height - contentHeight) / 2 + 10);
+        // Added first, so they get clicks before a control scrolled partly behind them.
+        int buttonsY = Math.min(topY + contentHeight - 20, height - 26);
+        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> save()).bounds(left, buttonsY, COLUMN_WIDTH, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Cancel"), button -> close()).bounds(right, buttonsY, COLUMN_WIDTH, 20).build());
 
-        // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, then this computer's own setting.
+        // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, Players.
         int y = topY;
         y = header("Wider Hoppers", left, y);
         shared(new ValueSlider(left, y, COLUMN_WIDTH, "Pickup radius", SettingsValues.RADIUS_MIN, SettingsValues.RADIUS_MAX, 1,
@@ -107,15 +121,19 @@ public class SettingsScreen extends Screen {
         shared(onOff(left, y, "Wet spiders slip", working.mobsWetSpidersCantClimb, v -> working.mobsWetSpidersCantClimb = v),
                 "Spiders and cave spiders can't climb walls while in water or rain.");
         y += row;
-        y = header("This computer", left, y);
-        CycleButton<Boolean> sort = CycleButton.booleanBuilder(Component.literal("Shown"), Component.literal("Hidden"), sortButtons)
-                .create(left, y, COLUMN_WIDTH, 20, Component.literal("Sort buttons"), (button, value) -> sortButtons = value);
-        sort.setTooltip(Tooltip.create(Component.literal("Sort It Out's sort buttons. Only changes this computer. Sorting with the sort key works either way.")));
-        addRenderableWidget(sort);
+        y = header("Players", left, y);
+        shared(onOff(left, y, "Know all recipes", working.unlockAllRecipes, v -> working.unlockAllRecipes = v),
+                "Every player has every recipe in the recipe book right away. Turning this off doesn't take recipes back.");
+        y += row;
+        shared(onOff(left, y, "Quiet advancements", working.quietAdvancements, v -> working.quietAdvancements = v),
+                "No chat messages or pop-ups when someone makes an advancement. They still count, and the advancements screen still shows them.");
+        y += row;
+        shared(onOff(left, y, "Hide pop-ups", working.hidePopUps, v -> working.hidePopUps = v),
+                "No \"New Recipes Unlocked\", \"Press P\" (other players) or \"Chat messages can't be verified\" pop-ups in the top right corner.");
         y += row;
         int leftEnd = y;
 
-        // Right column: Elytra Drag, Lava Flow, then Blocks and Items.
+        // Right column: Elytra Drag, Lava Flow, Blocks and Items, then this computer's own setting.
         y = topY;
         y = header("Elytra Drag", right, y);
         shared(new ValueSlider(right, y, COLUMN_WIDTH, "Brake strength", SettingsValues.DRAG_MIN, SettingsValues.DRAG_MAX, SettingsValues.DRAG_STEP,
@@ -149,9 +167,59 @@ public class SettingsScreen extends Screen {
                 "Potions, stews, filled buckets, boats, minecarts, beds, cakes, saddles, enchanted books, banner patterns and goat horns stack. Using one takes one. Tools, armor, discs and totems never stack.");
         y += row;
 
-        int buttonsY = Math.max(leftEnd, y) + 8;
-        addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> save()).bounds(left, buttonsY, COLUMN_WIDTH, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), button -> close()).bounds(right, buttonsY, COLUMN_WIDTH, 20).build());
+        y = header("This computer", right, y);
+        CycleButton<Boolean> sort = CycleButton.booleanBuilder(Component.literal("Shown"), Component.literal("Hidden"), sortButtons)
+                .create(right, y, COLUMN_WIDTH, 20, Component.literal("Sort buttons"), (button, value) -> sortButtons = value);
+        sort.setTooltip(Tooltip.create(Component.literal("Sort It Out's sort buttons. Only changes this computer. Sorting with the sort key works either way.")));
+        control(sort);
+        y += row;
+
+        viewTop = topY - 4;
+        viewBottom = buttonsY - 4;
+        maxScroll = Math.max(0, Math.max(leftEnd, y) - viewBottom);
+        scrollTo(scroll);
+    }
+
+    /** Small windows and large GUI scales don't fit every row: the controls scroll, the title and Done stay in place. */
+    private void scrollTo(int value) {
+        scroll = Math.clamp(value, 0, maxScroll);
+        for (Placed control : controls) {
+            int y = control.y() - scroll;
+            control.widget().setY(y);
+            control.widget().setVisible(y + control.widget().getHeight() > viewTop && y < viewBottom);
+        }
+    }
+
+    private void control(AbstractWidget widget) {
+        controls.add(new Placed(widget, widget.getY()));
+        addWidget(widget);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (maxScroll > 0) {
+            scrollTo(scroll - (int) Math.round(scrollY * row));
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    /** Tabbing to a control that is partly out of view brings it, and the next one, into view. */
+    @Override
+    public void setFocused(GuiEventListener listener) {
+        super.setFocused(listener);
+        if (!minecraft.getLastInputType().isKeyboard()) {
+            return;
+        }
+        for (Placed control : controls) {
+            if (control.widget() == listener) {
+                if (control.y() - scroll < viewTop + row) {
+                    scrollTo(control.y() - viewTop - row);
+                } else if (control.y() - scroll + 20 > viewBottom - row) {
+                    scrollTo(control.y() + 20 - viewBottom + row);
+                }
+            }
+        }
     }
 
     /** Lava speed in ticks per block, shown in seconds. */
@@ -179,7 +247,7 @@ public class SettingsScreen extends Screen {
     private void shared(AbstractWidget widget, String help) {
         widget.setTooltip(Tooltip.create(Component.literal(help)));
         widget.active = editable();
-        addRenderableWidget(widget);
+        control(widget);
     }
 
     private void save() {
@@ -221,8 +289,21 @@ public class SettingsScreen extends Screen {
         super.extractRenderState(graphics);
         graphics.centeredText(font, title, width / 2, topY - 30, WHITE);
         graphics.centeredText(font, statusLine(), width / 2, topY - 18, GRAY);
+        graphics.enableScissor(0, viewTop, width, viewBottom);
         for (Header header : headers) {
-            graphics.text(font, header.text(), header.x(), header.y(), WHITE);
+            graphics.text(font, header.text(), header.x(), header.y() - scroll, WHITE);
+        }
+        for (Placed control : controls) {
+            control.widget().extractRenderState(graphics);
+        }
+        graphics.disableScissor();
+        if (maxScroll > 0) {
+            int view = viewBottom - viewTop;
+            int bar = Math.max(16, view * view / (view + maxScroll));
+            int barY = viewTop + (view - bar) * scroll / maxScroll;
+            int barX = width / 2 + COLUMN_WIDTH + GAP / 2 + 5;
+            graphics.fill(barX, viewTop, barX + 3, viewBottom, 0x60000000);
+            graphics.fill(barX, barY, barX + 3, barY + bar, GRAY);
         }
     }
 }

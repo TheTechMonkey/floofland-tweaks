@@ -21,6 +21,9 @@ Install it on the server and every client. Needs Fabric API.
 | Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
 | Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain. Both can be turned off. |
 | Silk Budding Amethyst | A Silk Touch pickaxe picks up budding amethyst (vanilla never drops it). Can be turned off. |
+| All Recipes | Every player knows every recipe from the start, without pop-ups. Can be turned off. |
+| Quiet Advancements | No chat messages or pop-ups for advancements. They still count. Can be turned off. |
+| Hidden Pop-ups | No "New Recipes Unlocked!" "Press P" (other players) or "Chat messages can't be verified" pop-ups in the top right corner. Can be turned off. |
 | GUI tweaks | White titles for Default Dark Mode, TrashSlot alignment, Sort It Out sort buttons hidden. |
 
 ## Settings
@@ -37,6 +40,7 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 | `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb` | true, true |
 | `blocks` | `silkTouchBuddingAmethyst` | true |
 | `items` | `stackSingleItems` | true |
+| `players` | `unlockAllRecipes`, `quietAdvancements`, `hidePopUps` | true, true, true |
 | `client` | `showSortButtons` (this computer only) | false |
 
 The server's file decides: it is sent to everyone who joins, so all players use the same values. On a server only
@@ -51,6 +55,12 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.10.0
+
+Adds All Recipes (every player gets every recipe on joining, and new ones within 5 seconds of a `/reload` or a recipe
+edit) and Quiet Advancements (no chat messages or pop-ups), and hides the recipe, "Press P" and unverified chat pop-ups. All are synced on/off settings under Players.
+(2.9.0 was withdrawn.)
 
 ## 2.8.0
 
