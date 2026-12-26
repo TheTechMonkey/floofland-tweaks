@@ -40,11 +40,6 @@ public final class FlooflandTweaks implements ModInitializer {
             FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container -> ResourceLoader.registerBuiltinPack(id("living_wind_fix"), container,
                     Component.literal("Floofland Tweaks: Living Wind fixes"), PackActivationType.ALWAYS_ENABLED));
         }
-        // Katters Structures without the buildings that hang in the sky (sky villages, sky dungeons, sky decorations, skyrtles).
-        if (FabricLoader.getInstance().isModLoaded("mr_katters_structures")) {
-            FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container -> ResourceLoader.registerBuiltinPack(id("no_sky_buildings"), container,
-                    Component.literal("Floofland Tweaks: no sky buildings"), PackActivationType.ALWAYS_ENABLED));
-        }
         new FlooflandSettings().onInitialize();
     }
 }

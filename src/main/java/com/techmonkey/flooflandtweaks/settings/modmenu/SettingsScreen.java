@@ -86,9 +86,9 @@ public class SettingsScreen extends Screen {
         int total = COLUMN_WIDTH * 2 + GAP;
         int left = (width - total) / 2;
         int right = left + COLUMN_WIDTH + GAP;
-        // Left column: 5 headers and 9 rows; right column: 4 headers and 9 rows. Rows close up a little on small windows.
+        // Left column: 5 headers and 9 rows; right column: 5 headers and 11 rows. Rows close up a little on small windows.
         row = height >= 340 ? 24 : 21;
-        int contentHeight = Math.max(5 * HEADER + 9 * row, 4 * HEADER + 9 * row) + 8 + 20;
+        int contentHeight = Math.max(5 * HEADER + 9 * row, 5 * HEADER + 11 * row) + 8 + 20;
         topY = Math.max(36, (height - contentHeight) / 2 + 10);
         // Added first, so they get clicks before a control scrolled partly behind them.
         int buttonsY = Math.min(topY + contentHeight - 20, height - 26);
@@ -167,6 +167,14 @@ public class SettingsScreen extends Screen {
                 "Potions, stews, filled buckets, boats, minecarts, beds, cakes, saddles, enchanted books, banner patterns and goat horns stack. Using one takes one. Tools, armor, discs and totems never stack.");
         y += row;
 
+        y = header("Buildings", right, y);
+        shared(onOff(right, y, "Keep apart", working.buildingsKeepApart, v -> working.buildingsKeepApart = v),
+                "Buildings on the surface stay off cities, villages and other big places. Only changes land that hasn't been made yet.");
+        y += row;
+        shared(new ValueSlider(right, y, COLUMN_WIDTH, "Gap", SettingsValues.GAP_MIN, SettingsValues.GAP_MAX, SettingsValues.GAP_STEP,
+                working.buildingsGap, v -> (int) v + " blocks", v -> working.buildingsGap = (int) v),
+                "Free space around cities, villages and other big places, measured from their edge.");
+        y += row;
         y = header("This computer", right, y);
         CycleButton<Boolean> sort = CycleButton.booleanBuilder(Component.literal("Shown"), Component.literal("Hidden"), sortButtons)
                 .create(right, y, COLUMN_WIDTH, 20, Component.literal("Sort buttons"), (button, value) -> sortButtons = value);

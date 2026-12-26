@@ -7,6 +7,7 @@ import com.techmonkey.flooflandtweaks.FlooflandConfig;
 import com.techmonkey.flooflandtweaks.buddingamethyst.BuddingAmethyst;
 import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
+import com.techmonkey.flooflandtweaks.keepapart.KeepApart;
 import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
 import com.techmonkey.flooflandtweaks.mobtweaks.MobTweaks;
 import com.techmonkey.flooflandtweaks.playertweaks.PlayerTweaks;
@@ -27,6 +28,7 @@ public final class SettingsValues {
     public static final double SPEED_MIN = 0.0, SPEED_MAX = 1.0, SPEED_STEP = 0.05;
     public static final double FALL_MIN = 0.0, FALL_MAX = 20.0, FALL_STEP = 0.5;
     public static final int LAVA_DELAY_MIN = 5, LAVA_DELAY_MAX = 60, LAVA_DELAY_STEP = 5;
+    public static final int GAP_MIN = 0, GAP_MAX = 64, GAP_STEP = 8;
 
     // Wider Hoppers
     public int hopperRadius = 2;
@@ -50,6 +52,9 @@ public final class SettingsValues {
     public boolean silkTouchBuddingAmethyst = true;
     // Items
     public boolean stackSingleItems = true;
+    // Buildings (only land that hasn't been made yet)
+    public boolean buildingsKeepApart = true;
+    public int buildingsGap = 24;
     // Players
     public boolean unlockAllRecipes = true;
     public boolean quietAdvancements = true;
@@ -68,6 +73,7 @@ public final class SettingsValues {
         elytraMaxFallDistance = snap(elytraMaxFallDistance, FALL_MIN, FALL_MAX, FALL_STEP, 3.0);
         lavaOverworldDelay = (int) snap(lavaOverworldDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
         lavaNetherDelay = (int) snap(lavaNetherDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
+        buildingsGap = (int) snap(buildingsGap, GAP_MIN, GAP_MAX, GAP_STEP, 24);
         return this;
     }
 
@@ -99,6 +105,8 @@ public final class SettingsValues {
         json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
         json.addProperty("blocks.silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
         json.addProperty("items.stackSingleItems", stackSingleItems);
+        json.addProperty("buildings.keepApart", buildingsKeepApart);
+        json.addProperty("buildings.gap", buildingsGap);
         json.addProperty("players.unlockAllRecipes", unlockAllRecipes);
         json.addProperty("players.quietAdvancements", quietAdvancements);
         json.addProperty("players.hidePopUps", hidePopUps);
@@ -122,6 +130,8 @@ public final class SettingsValues {
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(json, "blocks.silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         v.stackSingleItems = FlooflandConfig.boolOr(json, "items.stackSingleItems", v.stackSingleItems);
+        v.buildingsKeepApart = FlooflandConfig.boolOr(json, "buildings.keepApart", v.buildingsKeepApart);
+        v.buildingsGap = FlooflandConfig.intOr(json, "buildings.gap", v.buildingsGap);
         v.unlockAllRecipes = FlooflandConfig.boolOr(json, "players.unlockAllRecipes", v.unlockAllRecipes);
         v.quietAdvancements = FlooflandConfig.boolOr(json, "players.quietAdvancements", v.quietAdvancements);
         v.hidePopUps = FlooflandConfig.boolOr(json, "players.hidePopUps", v.hidePopUps);
@@ -161,6 +171,9 @@ public final class SettingsValues {
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(blocks, "silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         JsonObject items = FlooflandConfig.section(root, "items");
         v.stackSingleItems = FlooflandConfig.boolOr(items, "stackSingleItems", v.stackSingleItems);
+        JsonObject buildings = FlooflandConfig.section(root, "buildings");
+        v.buildingsKeepApart = FlooflandConfig.boolOr(buildings, "keepApart", v.buildingsKeepApart);
+        v.buildingsGap = FlooflandConfig.intOr(buildings, "gap", v.buildingsGap);
         JsonObject players = FlooflandConfig.section(root, "players");
         v.unlockAllRecipes = FlooflandConfig.boolOr(players, "unlockAllRecipes", v.unlockAllRecipes);
         v.quietAdvancements = FlooflandConfig.boolOr(players, "quietAdvancements", v.quietAdvancements);
@@ -201,6 +214,10 @@ public final class SettingsValues {
         JsonObject items = new JsonObject();
         items.addProperty("stackSingleItems", stackSingleItems);
         sections.add("items", items);
+        JsonObject buildings = new JsonObject();
+        buildings.addProperty("keepApart", buildingsKeepApart);
+        buildings.addProperty("gap", buildingsGap);
+        sections.add("buildings", buildings);
         JsonObject players = new JsonObject();
         players.addProperty("unlockAllRecipes", unlockAllRecipes);
         players.addProperty("quietAdvancements", quietAdvancements);
@@ -224,6 +241,7 @@ public final class SettingsValues {
         MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
         BuddingAmethyst.apply(silkTouchBuddingAmethyst);
         SmartStacks.apply(stackSingleItems);
+        KeepApart.apply(buildingsKeepApart, buildingsGap);
         PlayerTweaks.apply(unlockAllRecipes, quietAdvancements, hidePopUps);
     }
 

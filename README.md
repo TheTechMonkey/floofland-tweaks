@@ -21,6 +21,7 @@ Install it on the server and every client. Needs Fabric API.
 | Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
 | Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain. Both can be turned off. |
 | Silk Budding Amethyst | A Silk Touch pickaxe picks up budding amethyst (vanilla never drops it). Can be turned off. |
+| Keep Apart | Surface buildings stay off cities, villages and other big places. Can be turned off. |
 | All Recipes | Every player knows every recipe from the start, without pop-ups. Can be turned off. |
 | Quiet Advancements | No chat messages or pop-ups for advancements. They still count. Can be turned off. |
 | Hidden Pop-ups | No "New Recipes Unlocked!" "Press P" (other players) or "Chat messages can't be verified" pop-ups in the top right corner. Can be turned off. |
@@ -40,6 +41,7 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 | `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb` | true, true |
 | `blocks` | `silkTouchBuddingAmethyst` | true |
 | `items` | `stackSingleItems` | true |
+| `buildings` | `keepApart`, `gap` | true, 24 |
 | `players` | `unlockAllRecipes`, `quietAdvancements`, `hidePopUps` | true, true, true |
 | `client` | `showSortButtons` (this computer only) | false |
 
@@ -56,11 +58,13 @@ never bundled): TrashSlot, Sort It Out, Mod Menu and Decocraft for 26.4.
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
 
-## 2.11.0
+## 2.12.0
 
-Katters Structures no longer makes its sky buildings (sky villages, sky dungeons, sky decorations, skyrtles). Everything
-else in it stays. This is an always-on built-in data pack (`resourcepacks/no_sky_buildings`) that replaces Katters'
-overworld structure list and only applies when Katters Structures is installed. Buildings that already exist stay.
+Adds Keep Apart: surface buildings from any mod stay off Epic Structures cities, villages, mansions, and the big places of
+Dungeons and Taverns, with a gap (24 blocks from their edge by default). Bigger places win, in the order listed in
+`KeepApart`. Things underground stay. The outlines come from the seed, so the result is the same whichever land loads
+first. Only land that hasn't been made yet changes. Synced settings under Buildings. A building that fails to generate is logged and left out instead of stopping the world. The Katters Structures data pack
+from 2.11.0 is gone (Katters is no longer in the pack).
 
 ## 2.10.0
 
