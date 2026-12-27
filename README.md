@@ -19,7 +19,7 @@ Install it on the server and every client. Needs Fabric API.
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
 | Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
-| Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain. Both can be turned off. |
+| Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain; regular skeletons don't spawn in the Nether (wither skeletons do). Each can be turned off. |
 | Silk Budding Amethyst | A Silk Touch pickaxe picks up budding amethyst (vanilla never drops it). Can be turned off. |
 | Keep Apart | Surface buildings stay off cities, villages and other big places. Can be turned off. |
 | All Recipes | Every player knows every recipe from the start, without pop-ups. Can be turned off. |
@@ -38,7 +38,7 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 | `grindstone` | `allowCurses` | false |
 | `elytra_drag` | `dragPerTick`, `minimumSpeed`, `maxFallDistance`, `cancelRockets` | 0.08, 0.15, 3, true |
 | `lava` | `overworldTicksPerBlock`, `netherTicksPerBlock` (5 to 60) | 30, 30 (vanilla Nether is 10) |
-| `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb` | true, true |
+| `mobs` | `sunBurnsMonsters`, `wetSpidersCantClimb`, `noNetherSkeletons` | true, true, true |
 | `blocks` | `silkTouchBuddingAmethyst` | true |
 | `items` | `stackSingleItems` | true |
 | `buildings` | `keepApart`, `gap` | true, 24 |

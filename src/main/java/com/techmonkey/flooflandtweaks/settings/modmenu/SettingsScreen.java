@@ -121,6 +121,9 @@ public class SettingsScreen extends Screen {
         shared(onOff(left, y, "Wet spiders slip", working.mobsWetSpidersCantClimb, v -> working.mobsWetSpidersCantClimb = v),
                 "Spiders and cave spiders can't climb walls while in water or rain.");
         y += row;
+        shared(onOff(left, y, "No Nether skeletons", working.mobsNoNetherSkeletons, v -> working.mobsNoNetherSkeletons = v),
+                "Regular skeletons don't spawn in the Nether, also not from spawners. Wither skeletons do. Spawn eggs and commands still work.");
+        y += row;
         y = header("Players", left, y);
         shared(onOff(left, y, "Know all recipes", working.unlockAllRecipes, v -> working.unlockAllRecipes = v),
                 "Every player has every recipe in the recipe book right away. Turning this off doesn't take recipes back.");

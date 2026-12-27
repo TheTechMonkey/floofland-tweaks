@@ -48,6 +48,7 @@ public final class SettingsValues {
     // Mob tweaks
     public boolean mobsSunBurn = true;
     public boolean mobsWetSpidersCantClimb = true;
+    public boolean mobsNoNetherSkeletons = true;
     // Blocks
     public boolean silkTouchBuddingAmethyst = true;
     // Items
@@ -103,6 +104,7 @@ public final class SettingsValues {
         json.addProperty("lava.netherTicksPerBlock", lavaNetherDelay);
         json.addProperty("mobs.sunBurnsMonsters", mobsSunBurn);
         json.addProperty("mobs.wetSpidersCantClimb", mobsWetSpidersCantClimb);
+        json.addProperty("mobs.noNetherSkeletons", mobsNoNetherSkeletons);
         json.addProperty("blocks.silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
         json.addProperty("items.stackSingleItems", stackSingleItems);
         json.addProperty("buildings.keepApart", buildingsKeepApart);
@@ -128,6 +130,7 @@ public final class SettingsValues {
         v.lavaNetherDelay = FlooflandConfig.intOr(json, "lava.netherTicksPerBlock", v.lavaNetherDelay);
         v.mobsSunBurn = FlooflandConfig.boolOr(json, "mobs.sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(json, "mobs.wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
+        v.mobsNoNetherSkeletons = FlooflandConfig.boolOr(json, "mobs.noNetherSkeletons", v.mobsNoNetherSkeletons);
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(json, "blocks.silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         v.stackSingleItems = FlooflandConfig.boolOr(json, "items.stackSingleItems", v.stackSingleItems);
         v.buildingsKeepApart = FlooflandConfig.boolOr(json, "buildings.keepApart", v.buildingsKeepApart);
@@ -167,6 +170,7 @@ public final class SettingsValues {
         JsonObject mobs = FlooflandConfig.section(root, "mobs");
         v.mobsSunBurn = FlooflandConfig.boolOr(mobs, "sunBurnsMonsters", v.mobsSunBurn);
         v.mobsWetSpidersCantClimb = FlooflandConfig.boolOr(mobs, "wetSpidersCantClimb", v.mobsWetSpidersCantClimb);
+        v.mobsNoNetherSkeletons = FlooflandConfig.boolOr(mobs, "noNetherSkeletons", v.mobsNoNetherSkeletons);
         JsonObject blocks = FlooflandConfig.section(root, "blocks");
         v.silkTouchBuddingAmethyst = FlooflandConfig.boolOr(blocks, "silkTouchBuddingAmethyst", v.silkTouchBuddingAmethyst);
         JsonObject items = FlooflandConfig.section(root, "items");
@@ -207,6 +211,7 @@ public final class SettingsValues {
         JsonObject mobs = new JsonObject();
         mobs.addProperty("sunBurnsMonsters", mobsSunBurn);
         mobs.addProperty("wetSpidersCantClimb", mobsWetSpidersCantClimb);
+        mobs.addProperty("noNetherSkeletons", mobsNoNetherSkeletons);
         sections.add("mobs", mobs);
         JsonObject blocks = new JsonObject();
         blocks.addProperty("silkTouchBuddingAmethyst", silkTouchBuddingAmethyst);
@@ -238,7 +243,7 @@ public final class SettingsValues {
         elytra.cancelRockets = elytraCancelRockets;
         ElytraDrag.config = elytra;
         LavaFlow.apply(lavaOverworldDelay, lavaNetherDelay);
-        MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb);
+        MobTweaks.apply(mobsSunBurn, mobsWetSpidersCantClimb, mobsNoNetherSkeletons);
         BuddingAmethyst.apply(silkTouchBuddingAmethyst);
         SmartStacks.apply(stackSingleItems);
         KeepApart.apply(buildingsKeepApart, buildingsGap);
