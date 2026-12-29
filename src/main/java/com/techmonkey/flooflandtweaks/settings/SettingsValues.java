@@ -23,6 +23,7 @@ import java.util.Objects;
 public final class SettingsValues {
 
     public static final int RADIUS_MIN = 0, RADIUS_MAX = 8;
+    public static final int MINECART_REACH_MIN = 0, MINECART_REACH_MAX = 2;
     public static final int RANGE_MIN = 1, RANGE_MAX = 32;
     public static final double DRAG_MIN = 0.01, DRAG_MAX = 0.30, DRAG_STEP = 0.01;
     public static final double SPEED_MIN = 0.0, SPEED_MAX = 1.0, SPEED_STEP = 0.05;
@@ -33,6 +34,7 @@ public final class SettingsValues {
     // Wider Hoppers
     public int hopperRadius = 2;
     public boolean hopperReachBelow = true;
+    public int hopperMinecartReach = 2;
     // Toss to Feed
     public int tossRange = 10;
     // Grindstone Disenchantment
@@ -68,6 +70,7 @@ public final class SettingsValues {
     /** Keeps every value inside its allowed range and on its step, so the files and the screen agree. */
     public SettingsValues clamp() {
         hopperRadius = Math.max(RADIUS_MIN, Math.min(RADIUS_MAX, hopperRadius));
+        hopperMinecartReach = Math.max(MINECART_REACH_MIN, Math.min(MINECART_REACH_MAX, hopperMinecartReach));
         tossRange = Math.max(RANGE_MIN, Math.min(RANGE_MAX, tossRange));
         elytraDrag = snap(elytraDrag, DRAG_MIN, DRAG_MAX, DRAG_STEP, 0.08);
         elytraMinimumSpeed = snap(elytraMinimumSpeed, SPEED_MIN, SPEED_MAX, SPEED_STEP, 0.15);
@@ -94,6 +97,7 @@ public final class SettingsValues {
         JsonObject json = new JsonObject();
         json.addProperty("wider_hoppers.radius", hopperRadius);
         json.addProperty("wider_hoppers.reachBelow", hopperReachBelow);
+        json.addProperty("wider_hoppers.minecartReach", hopperMinecartReach);
         json.addProperty("toss_to_feed.searchRange", tossRange);
         json.addProperty("grindstone.allowCurses", grindstoneAllowCurses);
         json.addProperty("elytra_drag.dragPerTick", elytraDrag);
@@ -120,6 +124,7 @@ public final class SettingsValues {
         SettingsValues v = new SettingsValues();
         v.hopperRadius = FlooflandConfig.intOr(json, "wider_hoppers.radius", v.hopperRadius);
         v.hopperReachBelow = FlooflandConfig.boolOr(json, "wider_hoppers.reachBelow", v.hopperReachBelow);
+        v.hopperMinecartReach = FlooflandConfig.intOr(json, "wider_hoppers.minecartReach", v.hopperMinecartReach);
         v.tossRange = FlooflandConfig.intOr(json, "toss_to_feed.searchRange", v.tossRange);
         v.grindstoneAllowCurses = FlooflandConfig.boolOr(json, "grindstone.allowCurses", v.grindstoneAllowCurses);
         v.elytraDrag = FlooflandConfig.doubleOr(json, "elytra_drag.dragPerTick", v.elytraDrag);
@@ -155,6 +160,7 @@ public final class SettingsValues {
         JsonObject hoppers = FlooflandConfig.section(root, "wider_hoppers");
         v.hopperRadius = FlooflandConfig.intOr(hoppers, "radius", v.hopperRadius);
         v.hopperReachBelow = FlooflandConfig.boolOr(hoppers, "reachBelow", v.hopperReachBelow);
+        v.hopperMinecartReach = FlooflandConfig.intOr(hoppers, "minecartReach", v.hopperMinecartReach);
         JsonObject toss = FlooflandConfig.section(root, "toss_to_feed");
         v.tossRange = FlooflandConfig.intOr(toss, "searchRange", v.tossRange);
         JsonObject grindstone = FlooflandConfig.section(root, "grindstone");
@@ -191,6 +197,7 @@ public final class SettingsValues {
         JsonObject hoppers = new JsonObject();
         hoppers.addProperty("radius", hopperRadius);
         hoppers.addProperty("reachBelow", hopperReachBelow);
+        hoppers.addProperty("minecartReach", hopperMinecartReach);
         sections.add("wider_hoppers", hoppers);
         JsonObject toss = new JsonObject();
         toss.addProperty("searchRange", tossRange);
@@ -233,7 +240,7 @@ public final class SettingsValues {
 
     /** Puts these values into effect in the running game (server and client share these in singleplayer). */
     public void applyToGame() {
-        WiderHoppersConfig.apply(hopperRadius, hopperReachBelow);
+        WiderHoppersConfig.apply(hopperRadius, hopperReachBelow, hopperMinecartReach);
         FoodSeeker.setSearchRange(tossRange);
         ToolsConfig.setAllowCurses(grindstoneAllowCurses);
         ElytraDrag.Config elytra = new ElytraDrag.Config();

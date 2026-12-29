@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 /**
  * Hopper blocks read their item pickup area from Hopper.getSuckAabb(), which vanilla
  * leaves as the interface default. Adding this override to HopperBlockEntity widens the
- * area for hopper blocks only; hopper minecarts keep the vanilla default.
+ * area for hopper blocks only; hopper minecarts have their own in MinecartHopperMixin.
  */
 @Mixin(HopperBlockEntity.class)
 public abstract class HopperBlockEntityMixin implements Hopper {

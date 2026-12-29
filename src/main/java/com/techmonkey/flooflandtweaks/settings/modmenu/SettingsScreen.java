@@ -105,6 +105,10 @@ public class SettingsScreen extends Screen {
         shared(onOff(left, y, "Reach below", working.hopperReachBelow, v -> working.hopperReachBelow = v),
                 "Also pick up items below the hopper.");
         y += row;
+        shared(new ValueSlider(left, y, COLUMN_WIDTH, "Minecart reach", SettingsValues.MINECART_REACH_MIN, SettingsValues.MINECART_REACH_MAX, 1,
+                working.hopperMinecartReach, v -> v == 0 ? "vanilla" : Integer.toString((int) v), v -> working.hopperMinecartReach = (int) v),
+                "Blocks a hopper minecart reaches from its middle, and above it. Never below. 0 is vanilla.");
+        y += row;
         y = header("Toss to Feed", left, y);
         shared(new ValueSlider(left, y, COLUMN_WIDTH, "Food range", SettingsValues.RANGE_MIN, SettingsValues.RANGE_MAX, 1,
                 working.tossRange, v -> (int) v + " blocks", v -> working.tossRange = (int) v),

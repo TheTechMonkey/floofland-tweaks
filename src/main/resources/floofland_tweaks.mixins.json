@@ -31,6 +31,7 @@
     "PiglinAiMixin",
     "PlayerMixin",
     "SolidBucketItemMixin",
+    "MinecartHopperMixin",
     "SpawnPlacementsMixin",
     "SpiderClimbMixin",
     "WanderingTraderSpawnerMixin",

@@ -10,7 +10,7 @@ Install it on the server and every client. Needs Fabric API.
 | Distracting Trims | Armor with a gold trim counts as gold, so piglins stay neutral. |
 | Elytra Drag | Sneak while gliding to brake. |
 | Smart Stacks | Items that already stack go over a billion. So do potions, water bottles, stews, filled buckets (not ones with a mob), boats, minecarts, beds, cakes, saddles, enchanted books, banner patterns and goat horns, and using one takes one. Tools, weapons, armor, discs, totems, shulker boxes and bundles stay single. Single items can be turned off. |
-| Wider Hoppers | Hoppers pick up items from a wider area. |
+| Wider Hoppers | Hoppers pick up items from a wider area, and hopper minecarts from up to 2 blocks around and above them. |
 | Flat Bedrock | One flat bedrock layer in the Overworld floor and the Nether floor and roof (new chunks only). |
 | Grindstone Disenchantment | Pick, split or combine enchantments into books at a grindstone. |
 | No Soliciting | A sign (`floofland_tweaks:no_soliciting_sign`) that keeps wandering traders out of an area. |
@@ -33,7 +33,7 @@ Mod Menu > Floofland Tweaks > Configure, saved in `config/floofland_tweaks.json`
 
 | Section | Settings | Default |
 |---|---|---|
-| `wider_hoppers` | `radius` (0 to 8), `reachBelow` | 2, true |
+| `wider_hoppers` | `radius` (0 to 8), `reachBelow`, `minecartReach` (0 to 2) | 2, true, 2 |
 | `toss_to_feed` | `searchRange` (1 to 32 blocks) | 10 |
 | `grindstone` | `allowCurses` | false |
 | `elytra_drag` | `dragPerTick`, `minimumSpeed`, `maxFallDistance`, `cancelRockets` | 0.08, 0.15, 3, true |
