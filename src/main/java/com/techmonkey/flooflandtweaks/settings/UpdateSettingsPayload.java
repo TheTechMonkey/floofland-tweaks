@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 public record UpdateSettingsPayload(String json) implements CustomPacketPayload {
     public static final Type<UpdateSettingsPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("floofland_tweaks", "update_settings"));
     public static final StreamCodec<RegistryFriendlyByteBuf, UpdateSettingsPayload> CODEC = StreamCodec.composite(
-            ByteBufCodecs.stringUtf8(8192), UpdateSettingsPayload::json, UpdateSettingsPayload::new);
+            ByteBufCodecs.stringUtf8(32767), UpdateSettingsPayload::json, UpdateSettingsPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

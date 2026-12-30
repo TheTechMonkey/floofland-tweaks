@@ -1,5 +1,6 @@
 package com.techmonkey.flooflandtweaks.settings;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -7,6 +8,7 @@ import com.techmonkey.flooflandtweaks.FlooflandConfig;
 import com.techmonkey.flooflandtweaks.buddingamethyst.BuddingAmethyst;
 import com.techmonkey.flooflandtweaks.elytradrag.ElytraDrag;
 import com.techmonkey.flooflandtweaks.grindstone.ToolsConfig;
+import com.techmonkey.flooflandtweaks.hiddenitems.HiddenItems;
 import com.techmonkey.flooflandtweaks.keepapart.KeepApart;
 import com.techmonkey.flooflandtweaks.lavaflow.LavaFlow;
 import com.techmonkey.flooflandtweaks.mobtweaks.MobTweaks;
@@ -14,6 +16,8 @@ import com.techmonkey.flooflandtweaks.playertweaks.PlayerTweaks;
 import com.techmonkey.flooflandtweaks.smartstacks.SmartStacks;
 import com.techmonkey.flooflandtweaks.tosstofeed.FoodSeeker;
 import com.techmonkey.flooflandtweaks.widerhoppers.WiderHoppersConfig;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -62,6 +66,9 @@ public final class SettingsValues {
     public boolean unlockAllRecipes = true;
     public boolean quietAdvancements = true;
     public boolean hidePopUps = true;
+    // Hidden items (creative menu, JEI and recipes)
+    public boolean hideItems = true;
+    public List<String> hiddenItems = new ArrayList<>(HiddenItems.DEFAULTS);
 
     public SettingsValues copy() {
         return fromJson(toJson());
@@ -77,6 +84,7 @@ public final class SettingsValues {
         elytraMaxFallDistance = snap(elytraMaxFallDistance, FALL_MIN, FALL_MAX, FALL_STEP, 3.0);
         lavaOverworldDelay = (int) snap(lavaOverworldDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
         lavaNetherDelay = (int) snap(lavaNetherDelay, LAVA_DELAY_MIN, LAVA_DELAY_MAX, LAVA_DELAY_STEP, 30);
+        hiddenItems = HiddenItems.normalize(hiddenItems);
         buildingsGap = (int) snap(buildingsGap, GAP_MIN, GAP_MAX, GAP_STEP, 24);
         return this;
     }
@@ -116,6 +124,8 @@ public final class SettingsValues {
         json.addProperty("players.unlockAllRecipes", unlockAllRecipes);
         json.addProperty("players.quietAdvancements", quietAdvancements);
         json.addProperty("players.hidePopUps", hidePopUps);
+        json.addProperty("hidden_items.enabled", hideItems);
+        json.add("hidden_items.items", toArray(hiddenItems));
         return json;
     }
 
@@ -143,7 +153,34 @@ public final class SettingsValues {
         v.unlockAllRecipes = FlooflandConfig.boolOr(json, "players.unlockAllRecipes", v.unlockAllRecipes);
         v.quietAdvancements = FlooflandConfig.boolOr(json, "players.quietAdvancements", v.quietAdvancements);
         v.hidePopUps = FlooflandConfig.boolOr(json, "players.hidePopUps", v.hidePopUps);
+        v.hideItems = FlooflandConfig.boolOr(json, "hidden_items.enabled", v.hideItems);
+        v.hiddenItems = listOr(json, "hidden_items.items", v.hiddenItems);
         return v.clamp();
+    }
+
+    private static JsonArray toArray(List<String> values) {
+        JsonArray array = new JsonArray();
+        values.forEach(array::add);
+        return array;
+    }
+
+    /** A list of texts. An empty list stays empty; a missing or broken one means the default. */
+    private static List<String> listOr(JsonObject json, String key, List<String> fallback) {
+        try {
+            if (!json.has(key)) {
+                return fallback;
+            }
+            List<String> values = new ArrayList<>();
+            json.getAsJsonArray(key).forEach(value -> values.add(value.getAsString()));
+            return values;
+        } catch (RuntimeException e) {
+            return fallback;
+        }
+    }
+
+    /** True when the two would load different recipes, which needs a data reload on the server. */
+    public boolean hidesSameItems(SettingsValues other) {
+        return hideItems == other.hideItems && (!hideItems || hiddenItems.equals(other.hiddenItems));
     }
 
     public static SettingsValues fromJsonString(String text) {
@@ -188,6 +225,9 @@ public final class SettingsValues {
         v.unlockAllRecipes = FlooflandConfig.boolOr(players, "unlockAllRecipes", v.unlockAllRecipes);
         v.quietAdvancements = FlooflandConfig.boolOr(players, "quietAdvancements", v.quietAdvancements);
         v.hidePopUps = FlooflandConfig.boolOr(players, "hidePopUps", v.hidePopUps);
+        JsonObject hidden = FlooflandConfig.section(root, "hidden_items");
+        v.hideItems = FlooflandConfig.boolOr(hidden, "enabled", v.hideItems);
+        v.hiddenItems = listOr(hidden, "items", v.hiddenItems);
         return v.clamp();
     }
 
@@ -235,6 +275,10 @@ public final class SettingsValues {
         players.addProperty("quietAdvancements", quietAdvancements);
         players.addProperty("hidePopUps", hidePopUps);
         sections.add("players", players);
+        JsonObject hidden = new JsonObject();
+        hidden.addProperty("enabled", hideItems);
+        hidden.add("items", toArray(hiddenItems));
+        sections.add("hidden_items", hidden);
         FlooflandConfig.writeSections(sections);
     }
 
@@ -255,6 +299,7 @@ public final class SettingsValues {
         SmartStacks.apply(stackSingleItems);
         KeepApart.apply(buildingsKeepApart, buildingsGap);
         PlayerTweaks.apply(unlockAllRecipes, quietAdvancements, hidePopUps);
+        HiddenItems.apply(hideItems, hiddenItems);
     }
 
     @Override

@@ -76,6 +76,7 @@ public final class FlooflandSettings implements ModInitializer {
             sendTo(player);
             return;
         }
+        boolean reload = !incoming.hidesSameItems(serverValues);
         serverValues = incoming;
         incoming.saveFiles();
         incoming.applyToGame();
@@ -83,6 +84,13 @@ public final class FlooflandSettings implements ModInitializer {
         player.sendSystemMessage(Component.literal("Floofland Tweaks settings saved on the server.").withStyle(ChatFormatting.GRAY));
         for (ServerPlayer online : server.getPlayerList().getPlayers()) {
             sendTo(online);
+        }
+        if (reload) {
+            // Recipes of hidden items are left out while recipes load, so load them again (JEI and the recipe book follow).
+            server.reloadResources(server.getPackRepository().getSelectedIds()).exceptionally(error -> {
+                LOGGER.error("Reloading recipes after changing the hidden items failed", error);
+                return null;
+            });
         }
     }
 }

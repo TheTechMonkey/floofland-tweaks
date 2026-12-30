@@ -3,6 +3,7 @@ package com.techmonkey.flooflandtweaks;
 import com.techmonkey.flooflandtweaks.fog.client.FogClient;
 import com.techmonkey.flooflandtweaks.grindstone.GrindstoneDisenchantmentClient;
 import com.techmonkey.flooflandtweaks.guitweaks.FlooflandGuiTweaks;
+import com.techmonkey.flooflandtweaks.hiddenitems.client.HiddenItemsClient;
 import com.techmonkey.flooflandtweaks.nosoliciting.client.NoSolicitingClient;
 import com.techmonkey.flooflandtweaks.settings.FlooflandSettingsClient;
 import com.techmonkey.flooflandtweaks.smartstacks.client.SmartStacksClient;
@@ -17,6 +18,7 @@ public final class FlooflandTweaksClient implements ClientModInitializer {
         new NoSolicitingClient().onInitializeClient();
         new FogClient().onInitializeClient();
         new FlooflandGuiTweaks().onInitializeClient();
+        new HiddenItemsClient().onInitializeClient();
         new FlooflandSettingsClient().onInitializeClient();
     }
 }

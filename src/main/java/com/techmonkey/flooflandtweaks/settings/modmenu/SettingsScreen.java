@@ -86,16 +86,16 @@ public class SettingsScreen extends Screen {
         int total = COLUMN_WIDTH * 2 + GAP;
         int left = (width - total) / 2;
         int right = left + COLUMN_WIDTH + GAP;
-        // Left column: 5 headers and 9 rows; right column: 5 headers and 11 rows. Rows close up a little on small windows.
+        // Left column: 6 headers and 11 rows; right column: 5 headers and 11 rows. Rows close up a little on small windows.
         row = height >= 340 ? 24 : 21;
-        int contentHeight = Math.max(5 * HEADER + 9 * row, 5 * HEADER + 11 * row) + 8 + 20;
+        int contentHeight = Math.max(6 * HEADER + 11 * row, 5 * HEADER + 11 * row) + 8 + 20;
         topY = Math.max(36, (height - contentHeight) / 2 + 10);
         // Added first, so they get clicks before a control scrolled partly behind them.
         int buttonsY = Math.min(topY + contentHeight - 20, height - 26);
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> save()).bounds(left, buttonsY, COLUMN_WIDTH, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"), button -> close()).bounds(right, buttonsY, COLUMN_WIDTH, 20).build());
 
-        // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, Players.
+        // Left column: Wider Hoppers, Toss to Feed, Grindstone, Mobs, Players, Hidden items.
         int y = topY;
         y = header("Wider Hoppers", left, y);
         shared(new ValueSlider(left, y, COLUMN_WIDTH, "Pickup radius", SettingsValues.RADIUS_MIN, SettingsValues.RADIUS_MAX, 1,
@@ -137,6 +137,15 @@ public class SettingsScreen extends Screen {
         y += row;
         shared(onOff(left, y, "Hide pop-ups", working.hidePopUps, v -> working.hidePopUps = v),
                 "No \"New Recipes Unlocked\", \"Press P\" (other players) or \"Chat messages can't be verified\" pop-ups in the top right corner.");
+        y += row;
+        y = header("Hidden items", left, y);
+        shared(onOff(left, y, "Hide unused items", working.hideItems, v -> working.hideItems = v),
+                "Items on the list are gone from the creative menu and JEI and can't be crafted. Ones already placed or stored still work.");
+        y += row;
+        Button list = Button.builder(Component.literal("Item list (" + working.hiddenItems.size() + ")..."), button -> this.minecraft.gui.setScreen(
+                new HiddenItemsScreen(this, working.hiddenItems, editable(), items -> working.hiddenItems = items))).bounds(left, y, COLUMN_WIDTH, 20).build();
+        list.setTooltip(Tooltip.create(Component.literal("Which items are hidden.")));
+        control(list);
         y += row;
         int leftEnd = y;
 

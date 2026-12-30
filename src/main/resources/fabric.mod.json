@@ -22,6 +22,9 @@
     ],
     "modmenu": [
       "com.techmonkey.flooflandtweaks.settings.modmenu.SettingsModMenu"
+    ],
+    "jei_mod_plugin": [
+      "com.techmonkey.flooflandtweaks.hiddenitems.client.HiddenItemsJei"
     ]
   },
   "mixins": [
@@ -52,7 +55,8 @@
     "packedup": "*",
     "trashslot": "*",
     "sort_it_out": "*",
-    "modmenu": "*"
+    "modmenu": "*",
+    "jei": "*"
   },
   "breaks": {
     "unlimited_stacks_mod": "*",

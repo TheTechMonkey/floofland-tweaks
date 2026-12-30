@@ -35,7 +35,8 @@
     "SpawnPlacementsMixin",
     "SpiderClimbMixin",
     "WanderingTraderSpawnerMixin",
-    "PlayerAdvancementsMixin"
+    "PlayerAdvancementsMixin",
+    "RecipeMapMixin"
   ],
   "injectors": {
     "defaultRequire": 1

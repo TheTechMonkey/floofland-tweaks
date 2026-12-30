@@ -10,7 +10,9 @@
     "ClientAdvancementsMixin",
     "ClientPacketListenerMixin",
     "GuiMixin",
-    "RecipeToastMixin"
+    "RecipeToastMixin",
+    "CreativeModeTabMixin",
+    "CreativeModeTabsAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
