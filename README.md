@@ -17,6 +17,7 @@ Install it on the server and every client. Needs Fabric API.
 | Fog Block | A block (`floofland_tweaks:fog_block`, crafted from glass, wool and an amethyst shard) that makes low fog in the open space above it, also through up to 4 blocks of floor. Right-click it for color, thickness, height, spread and glow. |
 | Rail Placement Fix | Sneak-place rails to pick curves and slopes. |
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
+| Deco Freeze Fix | Stops the server from freezing when Decocraft repairs furniture at the edge of a loading chunk (with Lithium and WorldEdit installed). |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
 | Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
 | Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain; regular skeletons don't spawn in the Nether (wither skeletons do). Each can be turned off. |
@@ -60,6 +61,12 @@ never bundled): TrashSlot, Sort It Out, Mod Menu, JEI and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.16.1
+
+Adds Deco Freeze Fix. While a chunk loads, Decocraft adds missing furniture pieces, and Lithium's WorldEdit support looks
+for hoppers next to each one. At a chunk's edge that could wait for a chunk that was waiting for this one, and the server
+stopped until its watchdog killed it. Those pieces are now placed at the end of the tick.
 
 ## 2.16.0
 
