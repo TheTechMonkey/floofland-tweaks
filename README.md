@@ -25,6 +25,7 @@ Install it on the server and every client. Needs Fabric API.
 | All Recipes | Every player knows every recipe from the start, without pop-ups. Can be turned off. |
 | Quiet Advancements | No chat messages or pop-ups for advancements. They still count. Can be turned off. |
 | Hidden Pop-ups | No "New Recipes Unlocked!" "Press P" (other players) or "Chat messages can't be verified" pop-ups in the top right corner. Can be turned off. |
+| Recipe Priority | When two crafting recipes fit the same grid, the more specific one wins: sycamore planks make Cluttered's sycamore bookshelf, any other planks the plain one. |
 | Hidden Items | Items nobody uses are gone from the creative menu and JEI, and their recipes don't load. Placed or stored ones keep working. Starts with five parts of Tom's Simple Storage (both wireless terminals, Inventory Proxy, Level Emitter, Inventory Configurator). |
 | GUI tweaks | White titles for Default Dark Mode, TrashSlot alignment, Sort It Out sort buttons hidden. |
 
@@ -59,6 +60,10 @@ never bundled): TrashSlot, Sort It Out, Mod Menu, JEI and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.16.0
+
+Adds Recipe Priority: plain crafting recipes are checked from specific to general instead of in load order, so a recipe for "any planks" no longer takes over one for a single kind. Sorted once when recipes load.
 
 ## 2.15.0
 
