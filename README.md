@@ -62,6 +62,12 @@ never bundled): TrashSlot, Sort It Out, Mod Menu, JEI and Decocraft for 26.4.
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
 
+## 2.16.3
+
+Fixed: with Decocraft installed, water showed inside every boat.
+
+Fixed: with Fresh Animations: Extensions, sitting in a boat from another mod hid the water in a large patch up and to the left.
+
 ## 2.16.2
 
 Fixed: with EMI and JEI installed together, Tom's Simple Storage lost its + button, search sync and dragging into filters. EMI skips the JEI support of mods that list EMI support, and Tom's lists some that isn't in its jar.

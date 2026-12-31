@@ -12,7 +12,8 @@
     "GuiMixin",
     "RecipeToastMixin",
     "CreativeModeTabMixin",
-    "CreativeModeTabsAccessor"
+    "CreativeModeTabsAccessor",
+    "BoatWaterPatchMixin"
   ],
   "injectors": {
     "defaultRequire": 1

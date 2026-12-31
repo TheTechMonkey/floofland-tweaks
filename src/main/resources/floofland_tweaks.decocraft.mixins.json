@@ -8,6 +8,9 @@
     "DecoChunkRepairMixin",
     "DecoFillerBlockAccessor"
   ],
+  "client": [
+    "DecoBoatWaterMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
