@@ -41,6 +41,10 @@
     {
       "config": "floofland_tweaks.sortitout.mixins.json",
       "environment": "client"
+    },
+    {
+      "config": "floofland_tweaks.emi.mixins.json",
+      "environment": "client"
     }
   ],
   "depends": {
@@ -56,7 +60,8 @@
     "trashslot": "*",
     "sort_it_out": "*",
     "modmenu": "*",
-    "jei": "*"
+    "jei": "*",
+    "emi": "*"
   },
   "breaks": {
     "unlimited_stacks_mod": "*",

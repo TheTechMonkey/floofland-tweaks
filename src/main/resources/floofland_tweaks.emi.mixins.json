@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.techmonkey.flooflandtweaks.mixin.emi",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "HandledModsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
