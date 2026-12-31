@@ -22,4 +22,12 @@ public class SpawnPlacementsMixin {
             cir.setReturnValue(false);
         }
     }
+
+    @Inject(method = "checkSpawnRules", at = @At("RETURN"), cancellable = true)
+    private static void flooflandTweaks$noExtraGhasts(EntityType<?> type, ServerLevelAccessor level, EntitySpawnReason reason,
+            BlockPos pos, RandomSource random, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ() && MobTweaks.takesSkeletonPlace(type, level.getLevel(), reason, pos)) {
+            cir.setReturnValue(false);
+        }
+    }
 }

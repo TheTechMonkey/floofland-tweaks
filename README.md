@@ -20,7 +20,7 @@ Install it on the server and every client. Needs Fabric API.
 | Deco Freeze Fix | Stops the server from freezing when Decocraft repairs furniture at the edge of a loading chunk (with Lithium and WorldEdit installed). |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
 | Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
-| Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain; regular skeletons don't spawn in the Nether (wither skeletons do). Each can be turned off. |
+| Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain; regular skeletons don't spawn in the Nether (wither skeletons do), and ghasts and endermen don't take their place in soul sand valleys. Each can be turned off. |
 | Silk Budding Amethyst | A Silk Touch pickaxe picks up budding amethyst (vanilla never drops it). Can be turned off. |
 | Keep Apart | Surface buildings stay off cities, villages and other big places. Can be turned off. |
 | All Recipes | Every player knows every recipe from the start, without pop-ups. Can be turned off. |
@@ -61,6 +61,10 @@ never bundled): TrashSlot, Sort It Out, Mod Menu, JEI and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.16.4
+
+Fixed: with "No Nether skeletons" on, soul sand valleys filled up with ghasts and endermen. At most about 2 of each now spawn around a player there, close to what the plain game has. With the setting off, nothing changes.
 
 ## 2.16.3
 
