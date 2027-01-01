@@ -6,10 +6,14 @@
   "mixins": [
     "DecoAnimatedBlockMixin",
     "DecoChunkRepairMixin",
-    "DecoFillerBlockAccessor"
+    "DecoFillerBlockAccessor",
+    "DecobenchMenuMixin",
+    "DecomposerMenuMixin"
   ],
   "client": [
-    "DecoBoatWaterMixin"
+    "DecoBoatWaterMixin",
+    "DecobenchScreenMixin",
+    "DecomposerScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

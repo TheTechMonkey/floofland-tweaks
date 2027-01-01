@@ -18,6 +18,7 @@ Install it on the server and every client. Needs Fabric API.
 | Rail Placement Fix | Sneak-place rails to pick curves and slopes. |
 | Deco Loop Fix | Stops a Decocraft StackOverflowError from decorations resting on filler that loops back. |
 | Deco Freeze Fix | Stops the server from freezing when Decocraft repairs furniture at the edge of a loading chunk (with Lithium and WorldEdit installed). |
+| Deco Bench Inventory | Decocraft's benches and decomposers show your whole inventory instead of only the hotbar, and shift-click works: finished items go to your inventory, materials and fuel go into the bench. |
 | Back Slot | Bundles fit in the Trinkets back slot next to Packed Up backpacks. |
 | Lava Flow | Set how fast lava flows, separately for the Overworld and the Nether. |
 | Mob Tweaks | Monsters (spiders, creepers, endermen, witches and the rest, not illagers) burn in daylight like zombies; spiders can't climb while in water or rain; regular skeletons don't spawn in the Nether (wither skeletons do), and ghasts and endermen don't take their place in soul sand valleys. Each can be turned off. |
@@ -61,6 +62,11 @@ never bundled): TrashSlot, Sort It Out, Mod Menu, JEI and Decocraft for 26.4.
 
 Code is in `src\main\java\com\techmonkey\flooflandtweaks`, one package per tweak; mixins are in `mixin.common`,
 `mixin.client`, and `mixin.decocraft` / `mixin.trashslot` / `mixin.sortitout` (optional, only when those mods are installed).
+
+## 2.17.0
+
+Adds Deco Bench Inventory. Decocraft's benches only had the nine hotbar slots and ignored shift-click, so a finished item
+could not go to the main inventory without closing the bench. Needs the update on the server and every client.
 
 ## 2.16.4
 
